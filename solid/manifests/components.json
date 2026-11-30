@@ -218,7 +218,7 @@
   },
   "meta": {
     "docgen": "react-component-meta",
-    "durationMs": 77,
+    "durationMs": 85,
     "engine": "solid-component-meta"
   }
 }
