@@ -66,9 +66,9 @@
     "prepublishOnly": "npm run typedoc && npm run build"
   },
   "devDependencies": {
-    "@analogjs/storybook-angular": "^2.9.7",
-    "@analogjs/vite-plugin-angular": "^2.9.7",
-    "@analogjs/vitest-angular": "^2.9.7",
+    "@analogjs/storybook-angular": "^3.0.0",
+    "@analogjs/vite-plugin-angular": "^3.0.0",
+    "@analogjs/vitest-angular": "^3.0.0",
     "@angular-devkit/build-angular": "^22.3.0",
     "@angular/animations": "^22.3.0",
     "@angular/common": "^22.3.0",
