@@ -48,9 +48,11 @@
     
     <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/docs-1/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/storybook-solidjs-vite-renderer-1/register-print-hole-bundle.js" rel="modulepreload" />
     
-    <link href="./sb-addons/storybook-2/manager-bundle.js" rel="modulepreload" />
+    <link href="./sb-addons/docs-2/manager-bundle.js" rel="modulepreload" />
+    
+    <link href="./sb-addons/storybook-3/manager-bundle.js" rel="modulepreload" />
        
 
     <style>
@@ -69,23 +71,22 @@
       
         
           window['FEATURES'] = {
+  "componentsManifest": false,
+  "experimentalTestSyntax": true,
   "actions": true,
-  "argTypeTargetsV7": true,
   "babelRemoveBugfixes": true,
   "backgrounds": true,
-  "changeDetection": true,
-  "componentsManifest": true,
+  "experimentalChunkedPreviewRuntime": false,
+  "experimentalLiveServerSnippets": true,
   "controls": true,
-  "disallowImplicitActionsInRenderV8": true,
+  "docgenServer": true,
   "highlight": false,
   "interactions": true,
-  "legacyDecoratorFileOrder": false,
   "measure": true,
   "outline": true,
   "menuOnboardingChecklist": true,
   "sidebarOnboardingChecklist": true,
-  "viewport": true,
-  "experimentalCodeExamples": true
+  "viewport": true
 };
         
       
@@ -109,8 +110,6 @@
       
         
           window['DOCGEN_STORY_PREPARED'] = false;
-        
-      
         
       
         
@@ -142,9 +141,11 @@
       
         import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
       
-        import './sb-addons/docs-1/manager-bundle.js';
+        import './sb-addons/storybook-solidjs-vite-renderer-1/register-print-hole-bundle.js';
       
-        import './sb-addons/storybook-2/manager-bundle.js';
+        import './sb-addons/docs-2/manager-bundle.js';
+      
+        import './sb-addons/storybook-3/manager-bundle.js';
       
 
       import './sb-manager/runtime.js';

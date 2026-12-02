@@ -1,0 +1,21 @@
+{
+  "components": {
+    "advanced-deck": {
+      "id": "advanced-deck",
+      "name": "VList",
+      "path": "./stories/react/advanced/Deck.stories.tsx",
+      "import": "import { VList } from 'virtua';",
+      "stories": {
+        "advanced-deck--default": {
+          "id": "advanced-deck--default",
+          "name": "Deck",
+          "snippet": "const Default = () => {\n  const states = useMemo(() => new Map<number, ColumnState>(), []);\n  return (\n    <VList\n      horizontal\n      style={{\n        height: \"100vh\",\n        background: \"#fff\",\n        fontFamily: \"system-ui, sans-serif\",\n        fontSize: 14,\n      }}\n    >\n      {COLUMNS.map((title, i) => (\n        <Column key={title} index={i} states={states} />\n      ))}\n    </VList>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const states = useMemo(() => new Map<number, ColumnState>(), []);\n  return (\n    <VList\n      horizontal\n      style={{\n        height: \"100vh\",\n        background: \"#fff\",\n        fontFamily: \"system-ui, sans-serif\",\n        fontSize: 14,\n      }}\n    >\n      {COLUMNS.map((title, i) => (\n        <Column key={title} index={i} states={states} />\n      ))}\n    </VList>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

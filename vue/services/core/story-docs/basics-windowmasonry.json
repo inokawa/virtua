@@ -1,0 +1,20 @@
+{
+  "components": {
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "path": "./stories/vue/basics/WindowMasonry.stories.ts",
+      "stories": {
+        "basics-windowmasonry--default": {
+          "id": "basics-windowmasonry--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport DefaultComponent from './WindowMasonryDefault.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DefaultComponent from './WindowMasonryDefault.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

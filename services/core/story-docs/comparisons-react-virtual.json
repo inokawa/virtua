@@ -1,0 +1,61 @@
+{
+  "components": {
+    "comparisons-react-virtual": {
+      "id": "comparisons-react-virtual",
+      "name": "ReactVirtualList",
+      "path": "./stories/react/comparisons/react-virtual.stories.tsx",
+      "import": "import { ReactVirtualList } from 'virtua';",
+      "stories": {
+        "comparisons-react-virtual--render-count": {
+          "id": "comparisons-react-virtual--render-count",
+          "name": "Render Count",
+          "snippet": "const RenderCount = () => {\n  const ROW_COUNT = 10000;\n  return (\n    <ReactVirtualList count={ROW_COUNT} Component={ItemWithRenderCount} />\n  );\n};",
+          "template": [
+            "const RenderCount = () => {\n  const ROW_COUNT = 10000;\n  return (\n    <ReactVirtualList count={ROW_COUNT} Component={ItemWithRenderCount} />\n  );\n};"
+          ]
+        },
+        "comparisons-react-virtual--dynamic-height": {
+          "id": "comparisons-react-virtual--dynamic-height",
+          "name": "Dynamic Height",
+          "snippet": "const DynamicHeight = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={DynamicItem} />;\n};",
+          "template": [
+            "const DynamicHeight = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={DynamicItem} />;\n};"
+          ]
+        },
+        "comparisons-react-virtual--heavy-dom": {
+          "id": "comparisons-react-virtual--heavy-dom",
+          "name": "Heavy DOM",
+          "snippet": "const HeavyDOM = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={HeavyDOMItem} />;\n};",
+          "template": [
+            "const HeavyDOM = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={HeavyDOMItem} />;\n};"
+          ]
+        },
+        "comparisons-react-virtual--heavy-js": {
+          "id": "comparisons-react-virtual--heavy-js",
+          "name": "Heavy JS",
+          "snippet": "const HeavyJS = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={HeavyJsItem} />;\n};",
+          "template": [
+            "const HeavyJS = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={HeavyJsItem} />;\n};"
+          ]
+        },
+        "comparisons-react-virtual--dynamic-image": {
+          "id": "comparisons-react-virtual--dynamic-image",
+          "name": "Dynamic Image",
+          "snippet": "const DynamicImage = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={DynamicImageItem} />;\n};",
+          "template": [
+            "const DynamicImage = () => {\n  const ROW_COUNT = 10000;\n  return <ReactVirtualList count={ROW_COUNT} Component={DynamicImageItem} />;\n};"
+          ]
+        },
+        "comparisons-react-virtual--one-million": {
+          "id": "comparisons-react-virtual--one-million",
+          "name": "One Million",
+          "snippet": "const OneMillion = () => {\n  const ROW_COUNT = 1000000;\n  return <ReactVirtualList count={ROW_COUNT} Component={SimpleItem} />;\n};",
+          "template": [
+            "const OneMillion = () => {\n  const ROW_COUNT = 1000000;\n  return <ReactVirtualList count={ROW_COUNT} Component={SimpleItem} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,105 @@
+{
+  "components": {
+    "comparisons-react-virtuoso": {
+      "id": "comparisons-react-virtuoso",
+      "path": "./stories/react/comparisons/react-virtuoso.stories.tsx",
+      "name": "ReactVirtuosoList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ReactVirtuosoList",
+        "exportName": "ReactVirtuosoList",
+        "filePath": "stories/react/comparisons/components/react-virtuoso.tsx",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "stories/react/comparisons/components/react-virtuoso.tsx"
+              }
+            ]
+          },
+          "Component": {
+            "name": "Component",
+            "required": true,
+            "type": {
+              "name": "ForwardRefExoticComponent<{ index: number; } & RefAttributes<HTMLDivElement>>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "stories/react/comparisons/components/react-virtuoso.tsx"
+              }
+            ]
+          },
+          "handle": {
+            "name": "handle",
+            "required": false,
+            "type": {
+              "name": "Ref<ListHandle> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "stories/react/comparisons/components/react-virtuoso.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "Component": {
+          "name": "Component",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ForwardRefExoticComponent<{ index: number; } & RefAttributes<HTMLDivElement>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ForwardRefExoticComponent<{ index: number; } & RefAttributes<HTMLDivElement>>"
+            }
+          }
+        },
+        "handle": {
+          "name": "handle",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<ListHandle> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<ListHandle> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

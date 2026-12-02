@@ -1,0 +1,30 @@
+{
+  "components": {
+    "advanced-sticky-group": {
+      "id": "advanced-sticky-group",
+      "name": "VList",
+      "path": "./stories/svelte/advanced/Sticky Group.stories.ts",
+      "stories": {
+        "advanced-sticky-group--sticky-group": {
+          "id": "advanced-sticky-group--sticky-group",
+          "name": "Sticky Group",
+          "snippet": "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

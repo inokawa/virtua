@@ -1,0 +1,21 @@
+{
+  "components": {
+    "advanced-comment-thread": {
+      "id": "advanced-comment-thread",
+      "name": "VList",
+      "path": "./stories/react/advanced/Comment Thread.stories.tsx",
+      "import": "import { VList } from 'virtua';",
+      "stories": {
+        "advanced-comment-thread--default": {
+          "id": "advanced-comment-thread--default",
+          "name": "Comment Thread",
+          "snippet": "const Default = () => {\n  const ref = useRef<VListHandle>(null);\n  // kept out of the items, which are unmounted when they go offscreen\n  const [collapsed, setCollapsed] = useState<ReadonlySet<number>>(\n    () => new Set(),\n  );\n\n  return (\n    <VList\n      ref={ref}\n      style={{\n        height: \"100vh\",\n        background: \"#fff\",\n        fontFamily: \"system-ui, sans-serif\",\n        fontSize: 14,\n      }}\n    >\n      {threads.map((thread, i) => (\n        <div key={thread.id} style={{ padding: \"0 16px\" }}>\n          <div\n            style={{\n              margin: \"0 auto\",\n              maxWidth: 720,\n              padding: \"20px 0\",\n              borderBottom: \"solid 1px #e5e7eb\",\n            }}\n          >\n            <Thread\n              comment={thread}\n              isCollapsed={collapsed.has(thread.id)}\n              onToggle={() => {\n                const willCollapse = !collapsed.has(thread.id);\n                setCollapsed((prev) => {\n                  const next = new Set(prev);\n                  if (!next.delete(thread.id)) {\n                    next.add(thread.id);\n                  }\n                  return next;\n                });\n                const handle = ref.current!;\n                // brings the thread back if collapsing it from below has left its start above the viewport\n                if (\n                  willCollapse &&\n                  handle.getItemOffset(i) < handle.scrollOffset\n                ) {\n                  handle.scrollToIndex(i, { smooth: true });\n                }\n              }}\n            />\n          </div>\n        </div>\n      ))}\n    </VList>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const ref = useRef<VListHandle>(null);\n  // kept out of the items, which are unmounted when they go offscreen\n  const [collapsed, setCollapsed] = useState<ReadonlySet<number>>(\n    () => new Set(),\n  );\n\n  return (\n    <VList\n      ref={ref}\n      style={{\n        height: \"100vh\",\n        background: \"#fff\",\n        fontFamily: \"system-ui, sans-serif\",\n        fontSize: 14,\n      }}\n    >\n      {threads.map((thread, i) => (\n        <div key={thread.id} style={{ padding: \"0 16px\" }}>\n          <div\n            style={{\n              margin: \"0 auto\",\n              maxWidth: 720,\n              padding: \"20px 0\",\n              borderBottom: \"solid 1px #e5e7eb\",\n            }}\n          >\n            <Thread\n              comment={thread}\n              isCollapsed={collapsed.has(thread.id)}\n              onToggle={() => {\n                const willCollapse = !collapsed.has(thread.id);\n                setCollapsed((prev) => {\n                  const next = new Set(prev);\n                  if (!next.delete(thread.id)) {\n                    next.add(thread.id);\n                  }\n                  return next;\n                });\n                const handle = ref.current!;\n                // brings the thread back if collapsing it from below has left its start above the viewport\n                if (\n                  willCollapse &&\n                  handle.getItemOffset(i) < handle.scrollOffset\n                ) {\n                  handle.scrollToIndex(i, { smooth: true });\n                }\n              }}\n            />\n          </div>\n        </div>\n      ))}\n    </VList>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

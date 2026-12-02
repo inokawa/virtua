@@ -1,0 +1,21 @@
+{
+  "components": {
+    "advanced-with-material-ui": {
+      "id": "advanced-with-material-ui",
+      "name": "VList",
+      "path": "./stories/react/advanced/With material-ui.stories.tsx",
+      "import": "import Box from '@mui/material/Box';\nimport Checkbox from '@mui/material/Checkbox';\nimport ListItem from '@mui/material/ListItem';\nimport ListItemButton from '@mui/material/ListItemButton';\nimport ListItemIcon from '@mui/material/ListItemIcon';\nimport ListItemText from '@mui/material/ListItemText';\nimport { VList } from 'virtua';",
+      "stories": {
+        "advanced-with-material-ui--default": {
+          "id": "advanced-with-material-ui--default",
+          "name": "With material-ui",
+          "snippet": "const Default = () => {\n  const [checked, setChecked] = useState<Record<number, boolean>>({});\n  return (\n    <Box\n      sx={{\n        width: \"100%\",\n        height: 500,\n        maxWidth: 360,\n        bgcolor: \"background.paper\",\n      }}\n    >\n      <VList style={{ width: \"100%\", height: \"100%\" }}>\n        {Array.from({ length: 1000 }).map((_, i) => {\n          const labelId = `checkbox-list-label-${i}`;\n          return (\n            <ListItem key={i} component=\"div\" disablePadding>\n              <ListItemButton\n                dense\n                onClick={() =>\n                  setChecked((prev) => ({\n                    ...prev,\n                    [i]: !prev[i],\n                  }))\n                }\n              >\n                <ListItemIcon>\n                  <Checkbox\n                    edge=\"start\"\n                    checked={!!checked[i]}\n                    tabIndex={-1}\n                    disableRipple\n                    inputProps={{ \"aria-labelledby\": labelId }}\n                  />\n                </ListItemIcon>\n                <ListItemText id={labelId} primary={`Item ${i + 1}`} />\n              </ListItemButton>\n            </ListItem>\n          );\n        })}\n      </VList>\n    </Box>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const [checked, setChecked] = useState<Record<number, boolean>>({});\n  return (\n    <Box\n      sx={{\n        width: \"100%\",\n        height: 500,\n        maxWidth: 360,\n        bgcolor: \"background.paper\",\n      }}\n    >\n      <VList style={{ width: \"100%\", height: \"100%\" }}>\n        {Array.from({ length: 1000 }).map((_, i) => {\n          const labelId = `checkbox-list-label-${i}`;\n          return (\n            <ListItem key={i} component=\"div\" disablePadding>\n              <ListItemButton\n                dense\n                onClick={() =>\n                  setChecked((prev) => ({\n                    ...prev,\n                    [i]: !prev[i],\n                  }))\n                }\n              >\n                <ListItemIcon>\n                  <Checkbox\n                    edge=\"start\"\n                    checked={!!checked[i]}\n                    tabIndex={-1}\n                    disableRipple\n                    inputProps={{ \"aria-labelledby\": labelId }}\n                  />\n                </ListItemIcon>\n                <ListItemText id={labelId} primary={`Item ${i + 1}`} />\n              </ListItemButton>\n            </ListItem>\n          );\n        })}\n      </VList>\n    </Box>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

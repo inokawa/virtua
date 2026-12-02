@@ -1,0 +1,618 @@
+{
+  "components": {
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "path": "./stories/vue/basics/WindowMasonry.stories.ts",
+      "description": "{@link VMasonry} controlled by the window scrolling. See {@link WindowMasonryProps} and {@link WindowMasonryHandle}.",
+      "jsDocTags": {},
+      "vueComponentMeta": {
+        "exportName": "WindowMasonry",
+        "displayName": "WindowMasonry",
+        "type": 1,
+        "props": [
+          {
+            "name": "data",
+            "global": false,
+            "description": "The data items rendered by this component.",
+            "tags": [],
+            "required": true,
+            "type": "T[]",
+            "schema": {
+              "kind": "array",
+              "type": "T[]"
+            },
+            "declarations": []
+          },
+          {
+            "name": "lanes",
+            "global": false,
+            "description": "The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1.",
+            "tags": [],
+            "required": true,
+            "type": "number",
+            "schema": "number",
+            "declarations": []
+          },
+          {
+            "name": "gap",
+            "global": false,
+            "description": "The gap between the items and the lanes in pixels, which is not included in the sizes.",
+            "tags": [
+              {
+                "name": "defaultValue",
+                "text": "0"
+              }
+            ],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "itemSize",
+            "global": false,
+            "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "bufferSize",
+            "global": false,
+            "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+            "tags": [
+              {
+                "name": "defaultValue",
+                "text": "200"
+              }
+            ],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "cache",
+            "global": false,
+            "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowMasonryHandle.cache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+            "tags": [],
+            "required": false,
+            "type": "CacheSnapshot | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "CacheSnapshot | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "array",
+                  "type": "CacheSnapshot"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ssrCount",
+            "global": false,
+            "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**",
+            "tags": [],
+            "required": false,
+            "type": "number | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "number | undefined",
+              "schema": [
+                "undefined",
+                "number"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onScroll",
+            "global": false,
+            "description": "Callback invoked whenever scroll offset changes.",
+            "tags": [],
+            "required": false,
+            "type": "(() => void) | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "(() => void) | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onScrollEnd",
+            "global": false,
+            "description": "Callback invoked when scrolling stops.",
+            "tags": [],
+            "required": false,
+            "type": "(() => void) | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "(() => void) | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onResize",
+            "global": false,
+            "description": "Callback invoked when the size of the viewport or the items changes.",
+            "tags": [],
+            "required": false,
+            "type": "(() => void) | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "(() => void) | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "PropertyKey | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "PropertyKey | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "number",
+                "symbol"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeRef | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeRef | undefined",
+              "schema": [
+                "undefined",
+                "string",
+                "Ref<any, any>",
+                {
+                  "kind": "event",
+                  "type": "(ref: Element | ComponentPublicInstance<{}, {}, {}, {}, {}, {}, {}, {}, false, ComponentOptionsBase<any, any, any, any, any, any, any, any, any, {}, {}, string, {}, {}, {}, string, ComponentProvideOptions>, ... 4 more ..., any> | null, refs: Record<...>): void"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_for",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "boolean | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "boolean | undefined",
+              "schema": [
+                "undefined",
+                "false",
+                "true"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "ref_key",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "string | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "string | undefined",
+              "schema": [
+                "undefined",
+                "string"
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeMount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:mounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUpdate",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:updated",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeUpdateHook | VNodeUpdateHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>, oldVNode: VNode<RendererNode, RendererElement, { ...; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeUpdateHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:beforeUnmount",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "onVue:unmounted",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+            "schema": {
+              "kind": "enum",
+              "type": "VNodeMountHook | VNodeMountHook[] | undefined",
+              "schema": [
+                "undefined",
+                {
+                  "kind": "event",
+                  "type": "(vnode: VNode<RendererNode, RendererElement, { [key: string]: any; }>): void"
+                },
+                {
+                  "kind": "array",
+                  "type": "VNodeMountHook[]"
+                }
+              ]
+            },
+            "declarations": []
+          },
+          {
+            "name": "class",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          },
+          {
+            "name": "style",
+            "global": true,
+            "description": "",
+            "tags": [],
+            "required": false,
+            "type": "unknown",
+            "schema": "unknown",
+            "declarations": []
+          }
+        ],
+        "events": [],
+        "slots": [
+          {
+            "name": "default",
+            "type": "{ item: T; index: number; }",
+            "description": "",
+            "tags": [],
+            "schema": {
+              "kind": "object",
+              "type": "{ item: T; index: number; }"
+            },
+            "declarations": []
+          }
+        ],
+        "exposed": [],
+        "sourceFiles": "src/vue/WindowMasonry.tsx"
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "The data items rendered by this component.",
+          "type": {
+            "name": "other",
+            "value": "T[]",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "T[]"
+            },
+            "category": "props"
+          }
+        },
+        "lanes": {
+          "name": "lanes",
+          "description": "The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1.",
+          "type": {
+            "name": "number",
+            "required": true
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "props"
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "@defaultValue: 0<br><br>The gap between the items and the lanes in pixels, which is not included in the sizes.",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "props"
+          }
+        },
+        "itemSize": {
+          "name": "itemSize",
+          "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "props"
+          }
+        },
+        "bufferSize": {
+          "name": "bufferSize",
+          "description": "@defaultValue: 200<br><br>Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "props"
+          }
+        },
+        "cache": {
+          "name": "cache",
+          "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowMasonryHandle.cache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+          "type": {
+            "name": "other",
+            "value": "CacheSnapshot | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "CacheSnapshot"
+            },
+            "category": "props"
+          }
+        },
+        "ssrCount": {
+          "name": "ssrCount",
+          "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "props"
+          }
+        },
+        "onScroll": {
+          "name": "onScroll",
+          "description": "Callback invoked whenever scroll offset changes.",
+          "type": {
+            "name": "other",
+            "value": "(() => void) | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "(() => void)"
+            },
+            "category": "props"
+          }
+        },
+        "onScrollEnd": {
+          "name": "onScrollEnd",
+          "description": "Callback invoked when scrolling stops.",
+          "type": {
+            "name": "other",
+            "value": "(() => void) | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "(() => void)"
+            },
+            "category": "props"
+          }
+        },
+        "onResize": {
+          "name": "onResize",
+          "description": "Callback invoked when the size of the viewport or the items changes.",
+          "type": {
+            "name": "other",
+            "value": "(() => void) | undefined",
+            "required": false
+          },
+          "table": {
+            "type": {
+              "summary": "(() => void)"
+            },
+            "category": "props"
+          }
+        },
+        "default": {
+          "name": "default",
+          "description": "",
+          "type": {
+            "name": "other",
+            "value": "{ item: T; index: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ item: T; index: number; }"
+            },
+            "category": "slots"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type WindowMasonryProps = {\n  /** The data items rendered by this component. */\n  data: T[];\n  /** The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1. */\n  lanes: number;\n  /**\n   * The gap between the items and the lanes in pixels, which is not included in the sizes.\n   *\n   * @defaultValue 0\n   */\n  gap?: number;\n  /**\n   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n   *\n   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n   * - If set, you can opt out estimation and use the value as initial item size.\n   */\n  itemSize?: number;\n  /**\n   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.\n   *\n   * @defaultValue 200\n   */\n  bufferSize?: number;\n  /**\n   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowMasonryHandle.cache}.\n   *\n   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**\n   */\n  cache?: CacheSnapshot;\n  /**\n   * A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n   *\n   * **The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**\n   */\n  ssrCount?: number;\n  /** Callback invoked whenever scroll offset changes. */\n  onScroll?: (() => void);\n  /** Callback invoked when scrolling stops. */\n  onScrollEnd?: (() => void);\n  /** Callback invoked when the size of the viewport or the items changes. */\n  onResize?: (() => void);\n}\n```\n\n## Slots\n\nEach slot is typed with the props it passes to its content.\n\n```\nexport type WindowMasonrySlots = {\n  default: { item: T; index: number; };\n}\n```",
+      "renderer": "vue3"
+    }
+  }
+}

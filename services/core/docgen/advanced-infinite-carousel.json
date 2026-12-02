@@ -1,0 +1,489 @@
+{
+  "components": {
+    "advanced-infinite-carousel": {
+      "id": "advanced-infinite-carousel",
+      "path": "./stories/react/advanced/Infinite Carousel.stories.tsx",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VList",
+        "exportName": "VList",
+        "filePath": "src/index.ts",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode | ((data: unknown, index: number) => ReactElement<unknown, string | JSXElementConstructor<any>>)"
+            },
+            "description": "Elements rendered by this component.\n\nYou can also pass a function and set {@link VirtualizerProps.data} to create elements lazily.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": false,
+            "type": {
+              "name": "ArrayLike<unknown>"
+            },
+            "description": "The data items rendered by this component. If you set a function to {@link VirtualizerProps.children}, you have to set this prop.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "bufferSize": {
+            "name": "bufferSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+            "defaultValue": {
+              "value": "200"
+            },
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "itemSize": {
+            "name": "itemSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "shift": {
+            "name": "shift",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.\n\n**Do not set true in any other case, as it can cause unexpected behavior.**",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "horizontal": {
+            "name": "horizontal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "keepMounted": {
+            "name": "keepMounted",
+            "required": false,
+            "type": {
+              "name": "readonly number[]",
+              "element": {
+                "name": "number"
+              }
+            },
+            "description": "List of indexes that should be always mounted, even when off screen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "cache": {
+            "name": "cache",
+            "required": false,
+            "type": {
+              "name": "CacheSnapshot"
+            },
+            "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VirtualizerHandle.cache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "ssrCount": {
+            "name": "ssrCount",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "item": {
+            "name": "item",
+            "required": false,
+            "type": {
+              "name": "keyof IntrinsicElements | CustomItemComponent | undefined"
+            },
+            "description": "Component or element type for item element. This component will get {@link CustomItemComponentProps } as props.",
+            "defaultValue": {
+              "value": "\"div\""
+            },
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "onScroll": {
+            "name": "onScroll",
+            "required": false,
+            "type": {
+              "name": "(offset: number) => void"
+            },
+            "description": "Callback invoked whenever scroll offset changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "onScrollEnd": {
+            "name": "onScrollEnd",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback invoked when scrolling stops.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "onResize": {
+            "name": "onResize",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback invoked when the size of the viewport or the items changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "VirtualizerProps",
+              "fileName": "src/react/Virtualizer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "VirtualizerProps",
+                "fileName": "src/react/Virtualizer.tsx"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<VListHandle> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/react/VList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Elements rendered by this component.\n\nYou can also pass a function and set {@link VirtualizerProps.data} to create elements lazily.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode | ((data: unknown, index: number) => ReactElement<unknown, string | JSXElementConstructor<any>>)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((data: unknown, index: number) => ReactElement<unknown, string | JSXElementConstructor<any>>)"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "The data items rendered by this component. If you set a function to {@link VirtualizerProps.children}, you have to set this prop.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ArrayLike<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "ArrayLike<unknown>"
+            }
+          }
+        },
+        "bufferSize": {
+          "name": "bufferSize",
+          "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "200"
+            }
+          }
+        },
+        "itemSize": {
+          "name": "itemSize",
+          "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "shift": {
+          "name": "shift",
+          "description": "Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.\n\n**Do not set true in any other case, as it can cause unexpected behavior.**",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "horizontal": {
+          "name": "horizontal",
+          "description": "If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "keepMounted": {
+          "name": "keepMounted",
+          "description": "List of indexes that should be always mounted, even when off screen.",
+          "type": {
+            "required": false,
+            "raw": "readonly number[]",
+            "name": "array",
+            "value": {
+              "name": "number"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "readonly number[]"
+            }
+          }
+        },
+        "cache": {
+          "name": "cache",
+          "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VirtualizerHandle.cache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CacheSnapshot"
+          },
+          "table": {
+            "type": {
+              "summary": "CacheSnapshot"
+            }
+          }
+        },
+        "ssrCount": {
+          "name": "ssrCount",
+          "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "item": {
+          "name": "item",
+          "description": "Component or element type for item element. This component will get {@link CustomItemComponentProps } as props.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "keyof IntrinsicElements | CustomItemComponent | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "keyof IntrinsicElements | CustomItemComponent | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"div\""
+            }
+          }
+        },
+        "onScroll": {
+          "name": "onScroll",
+          "description": "Callback invoked whenever scroll offset changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(offset: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(offset: number) => void"
+            }
+          }
+        },
+        "onScrollEnd": {
+          "name": "onScrollEnd",
+          "description": "Callback invoked when scrolling stops.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onResize": {
+          "name": "onResize",
+          "description": "Callback invoked when the size of the viewport or the items changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "ref": {
+          "name": "ref",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<VListHandle> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<VListHandle> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "components": {
+    "comparisons-react-window": {
+      "id": "comparisons-react-window",
+      "name": "ReactWindowList",
+      "path": "./stories/react/comparisons/react-window.stories.tsx",
+      "import": "import { ReactWindowList } from 'virtua';",
+      "stories": {
+        "comparisons-react-window--render-count": {
+          "id": "comparisons-react-window--render-count",
+          "name": "Render Count",
+          "snippet": "const RenderCount = () => {\n  const ROW_COUNT = 10000;\n  return (\n    <ReactWindowList count={ROW_COUNT} Component={ItemWithRenderCount} />\n  );\n};",
+          "template": [
+            "const RenderCount = () => {\n  const ROW_COUNT = 10000;\n  return (\n    <ReactWindowList count={ROW_COUNT} Component={ItemWithRenderCount} />\n  );\n};"
+          ]
+        },
+        "comparisons-react-window--dynamic-height": {
+          "id": "comparisons-react-window--dynamic-height",
+          "name": "Dynamic Height",
+          "snippet": "const DynamicHeight = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={DynamicItem} />;\n};",
+          "template": [
+            "const DynamicHeight = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={DynamicItem} />;\n};"
+          ]
+        },
+        "comparisons-react-window--heavy-dom": {
+          "id": "comparisons-react-window--heavy-dom",
+          "name": "Heavy DOM",
+          "snippet": "const HeavyDOM = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={HeavyDOMItem} />;\n};",
+          "template": [
+            "const HeavyDOM = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={HeavyDOMItem} />;\n};"
+          ]
+        },
+        "comparisons-react-window--heavy-js": {
+          "id": "comparisons-react-window--heavy-js",
+          "name": "Heavy JS",
+          "snippet": "const HeavyJS = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={HeavyJsItem} />;\n};",
+          "template": [
+            "const HeavyJS = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={HeavyJsItem} />;\n};"
+          ]
+        },
+        "comparisons-react-window--dynamic-image": {
+          "id": "comparisons-react-window--dynamic-image",
+          "name": "Dynamic Image",
+          "snippet": "const DynamicImage = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={DynamicImageItem} />;\n};",
+          "template": [
+            "const DynamicImage = () => {\n  const ROW_COUNT = 10000;\n  return <ReactWindowList count={ROW_COUNT} Component={DynamicImageItem} />;\n};"
+          ]
+        },
+        "comparisons-react-window--one-million": {
+          "id": "comparisons-react-window--one-million",
+          "name": "One Million",
+          "snippet": "const OneMillion = () => {\n  const ROW_COUNT = 1000000;\n  return <ReactWindowList count={ROW_COUNT} Component={SimpleItem} />;\n};",
+          "template": [
+            "const OneMillion = () => {\n  const ROW_COUNT = 1000000;\n  return <ReactWindowList count={ROW_COUNT} Component={SimpleItem} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

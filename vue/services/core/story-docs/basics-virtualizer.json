@@ -1,0 +1,36 @@
+{
+  "components": {
+    "basics-virtualizer": {
+      "id": "basics-virtualizer",
+      "name": "Virtualizer",
+      "path": "./stories/vue/basics/Virtualizer.stories.tsx",
+      "stories": {
+        "basics-virtualizer--header-and-footer": {
+          "id": "basics-virtualizer--header-and-footer",
+          "name": "Header And Footer",
+          "snippet": "<script lang=\"ts\" setup>\nimport HeaderAndFooterComponent from './HeaderAndFooter.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport HeaderAndFooterComponent from './HeaderAndFooter.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        },
+        "basics-virtualizer--nested": {
+          "id": "basics-virtualizer--nested",
+          "name": "Nested",
+          "snippet": "<script lang=\"ts\" setup>\nimport NestedComponent from './Nested.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport NestedComponent from './Nested.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        },
+        "basics-virtualizer--reverse": {
+          "id": "basics-virtualizer--reverse",
+          "name": "Reverse",
+          "snippet": "<script lang=\"ts\" setup>\nimport ReverseComponent from './Reverse.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ReverseComponent from './Reverse.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

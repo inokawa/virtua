@@ -1,0 +1,61 @@
+{
+  "components": {
+    "comparisons-virtua": {
+      "id": "comparisons-virtua",
+      "name": "VirtuaList",
+      "path": "./stories/react/comparisons/virtua.stories.tsx",
+      "import": "import { VirtuaList } from 'virtua';",
+      "stories": {
+        "comparisons-virtua--render-count": {
+          "id": "comparisons-virtua--render-count",
+          "name": "Render Count",
+          "snippet": "const RenderCount = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={ItemWithRenderCount} />;\n};",
+          "template": [
+            "const RenderCount = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={ItemWithRenderCount} />;\n};"
+          ]
+        },
+        "comparisons-virtua--dynamic-height": {
+          "id": "comparisons-virtua--dynamic-height",
+          "name": "Dynamic Height",
+          "snippet": "const DynamicHeight = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={DynamicItem} />;\n};",
+          "template": [
+            "const DynamicHeight = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={DynamicItem} />;\n};"
+          ]
+        },
+        "comparisons-virtua--heavy-dom": {
+          "id": "comparisons-virtua--heavy-dom",
+          "name": "Heavy DOM",
+          "snippet": "const HeavyDOM = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={HeavyDOMItem} />;\n};",
+          "template": [
+            "const HeavyDOM = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={HeavyDOMItem} />;\n};"
+          ]
+        },
+        "comparisons-virtua--heavy-js": {
+          "id": "comparisons-virtua--heavy-js",
+          "name": "Heavy JS",
+          "snippet": "const HeavyJS = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={HeavyJsItem} />;\n};",
+          "template": [
+            "const HeavyJS = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={HeavyJsItem} />;\n};"
+          ]
+        },
+        "comparisons-virtua--dynamic-image": {
+          "id": "comparisons-virtua--dynamic-image",
+          "name": "Dynamic Image",
+          "snippet": "const DynamicImage = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={DynamicImageItem} />;\n};",
+          "template": [
+            "const DynamicImage = () => {\n  const ROW_COUNT = 10000;\n  return <VirtuaList count={ROW_COUNT} Component={DynamicImageItem} />;\n};"
+          ]
+        },
+        "comparisons-virtua--one-million": {
+          "id": "comparisons-virtua--one-million",
+          "name": "One Million",
+          "snippet": "const OneMillion = () => {\n  const ROW_COUNT = 1000000;\n  return <VirtuaList count={ROW_COUNT} Component={SimpleItem} />;\n};",
+          "template": [
+            "const OneMillion = () => {\n  const ROW_COUNT = 1000000;\n  return <VirtuaList count={ROW_COUNT} Component={SimpleItem} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

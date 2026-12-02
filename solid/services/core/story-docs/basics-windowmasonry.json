@@ -1,0 +1,21 @@
+{
+  "components": {
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "path": "./stories/solid/basics/WindowMasonry.stories.tsx",
+      "import": "import { WindowMasonry } from 'virtua';",
+      "stories": {
+        "basics-windowmasonry--default": {
+          "id": "basics-windowmasonry--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  return (\n    <div style={{ padding: \"200px 100px\" }}>\n      <WindowMasonry lanes={3} data={data1000}>\n        {(i) => <div style={itemStyle(i)}>{i}</div>}\n      </WindowMasonry>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  return (\n    <div style={{ padding: \"200px 100px\" }}>\n      <WindowMasonry lanes={3} data={data1000}>\n        {(i) => <div style={itemStyle(i)}>{i}</div>}\n      </WindowMasonry>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

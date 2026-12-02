@@ -1,0 +1,36 @@
+{
+  "components": {
+    "basics-vmasonry": {
+      "id": "basics-vmasonry",
+      "name": "VMasonry",
+      "path": "./stories/angular/basics/VMasonry.stories.ts",
+      "stories": {
+        "basics-vmasonry--default": {
+          "id": "basics-vmasonry--default",
+          "name": "Default",
+          "snippet": "import { Component } from '@angular/core';\nimport { VMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VMasonry],\n  template: `<story-vmasonry-default></story-vmasonry-default>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VMasonry],\n  template: `<story-vmasonry-default></story-vmasonry-default>`,\n})\nexport class DemoComponent {}"
+          ]
+        },
+        "basics-vmasonry--responsive": {
+          "id": "basics-vmasonry--responsive",
+          "name": "Responsive",
+          "snippet": "import { Component } from '@angular/core';\nimport { VMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VMasonry],\n  template: `<story-vmasonry-responsive></story-vmasonry-responsive>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VMasonry],\n  template: `<story-vmasonry-responsive></story-vmasonry-responsive>`,\n})\nexport class DemoComponent {}"
+          ]
+        },
+        "basics-vmasonry--scroll-to": {
+          "id": "basics-vmasonry--scroll-to",
+          "name": "Scroll To",
+          "snippet": "import { Component } from '@angular/core';\nimport { VMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VMasonry],\n  template: `<story-vmasonry-scroll-to></story-vmasonry-scroll-to>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VMasonry],\n  template: `<story-vmasonry-scroll-to></story-vmasonry-scroll-to>`,\n})\nexport class DemoComponent {}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

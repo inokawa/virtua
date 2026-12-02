@@ -1,0 +1,21 @@
+{
+  "components": {
+    "basics-windowvirtualizer": {
+      "id": "basics-windowvirtualizer",
+      "name": "WindowVirtualizer",
+      "path": "./stories/solid/basics/WindowVirtualizer.stories.tsx",
+      "import": "import { WindowVirtualizer } from 'virtua';",
+      "stories": {
+        "basics-windowvirtualizer--default": {
+          "id": "basics-windowvirtualizer--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n  const sizes = [20, 40, 80, 77];\n  const data = Array.from({ length: 1000 }).map((_, i) => sizes[i % 4]);\n\n  return (\n    <div style={{ padding: \"200px 100px\" }}>\n      <div style={{ border: \"solid 1px gray\" }}>\n        <WindowVirtualizer data={data}>\n          {(d, i) => (\n            <div\n              style={{\n                height: d + \"px\",\n                \"border-bottom\": \"solid 1px #ccc\",\n                background: \"#fff\",\n              }}\n            >\n              {i()}\n            </div>\n          )}\n        </WindowVirtualizer>\n      </div>\n    </div>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const sizes = [20, 40, 80, 77];\n  const data = Array.from({ length: 1000 }).map((_, i) => sizes[i % 4]);\n\n  return (\n    <div style={{ padding: \"200px 100px\" }}>\n      <div style={{ border: \"solid 1px gray\" }}>\n        <WindowVirtualizer data={data}>\n          {(d, i) => (\n            <div\n              style={{\n                height: d + \"px\",\n                \"border-bottom\": \"solid 1px #ccc\",\n                background: \"#fff\",\n              }}\n            >\n              {i()}\n            </div>\n          )}\n        </WindowVirtualizer>\n      </div>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

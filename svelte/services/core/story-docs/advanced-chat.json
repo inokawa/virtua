@@ -1,0 +1,30 @@
+{
+  "components": {
+    "advanced-chat": {
+      "id": "advanced-chat",
+      "name": "VList",
+      "path": "./stories/svelte/advanced/Chat.stories.ts",
+      "stories": {
+        "advanced-chat--chat": {
+          "id": "advanced-chat--chat",
+          "name": "Chat",
+          "snippet": "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

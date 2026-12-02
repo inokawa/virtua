@@ -1,0 +1,30 @@
+{
+  "components": {
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "path": "./stories/svelte/basics/WindowMasonry.stories.ts",
+      "stories": {
+        "basics-windowmasonry--default": {
+          "id": "basics-windowmasonry--default",
+          "name": "Default",
+          "snippet": "<script>\n  import { WindowMasonry } from '../../../src/svelte';\n</script>\n\n<WindowMasonry />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { WindowMasonry } from '../../../src/svelte';\n</script>\n\n<WindowMasonry",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

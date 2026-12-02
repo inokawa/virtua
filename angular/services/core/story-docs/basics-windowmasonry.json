@@ -1,0 +1,20 @@
+{
+  "components": {
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "path": "./stories/angular/basics/WindowMasonry.stories.ts",
+      "stories": {
+        "basics-windowmasonry--default": {
+          "id": "basics-windowmasonry--default",
+          "name": "Default",
+          "snippet": "import { Component } from '@angular/core';\nimport { WindowMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [WindowMasonry],\n  template: `<story-window-masonry-default></story-window-masonry-default>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { WindowMasonry } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [WindowMasonry],\n  template: `<story-window-masonry-default></story-window-masonry-default>`,\n})\nexport class DemoComponent {}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

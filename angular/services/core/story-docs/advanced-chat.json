@@ -1,0 +1,20 @@
+{
+  "components": {
+    "advanced-chat": {
+      "id": "advanced-chat",
+      "name": "VList",
+      "path": "./stories/angular/advanced/Chat.stories.ts",
+      "stories": {
+        "advanced-chat--chat": {
+          "id": "advanced-chat--chat",
+          "name": "Chat",
+          "snippet": "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-chat></story-chat>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-chat></story-chat>`,\n})\nexport class DemoComponent {}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

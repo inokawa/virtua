@@ -1,0 +1,21 @@
+{
+  "components": {
+    "advanced-sticky-group": {
+      "id": "advanced-sticky-group",
+      "name": "VList",
+      "path": "./stories/react/advanced/Sticky Group.stories.tsx",
+      "import": "import { VList } from 'virtua';",
+      "stories": {
+        "advanced-sticky-group--default": {
+          "id": "advanced-sticky-group--default",
+          "name": "Sticky Group",
+          "snippet": "const Default = () => {\n  const ref = useRef<VListHandle>(null);\n  const [activeIndex, setActiveIndex] = useState(0);\n  return (\n    <StickyIndexContext.Provider value={activeIndex}>\n      <VList\n        ref={ref}\n        style={{\n          height: \"100vh\",\n          fontFamily: \"system-ui, sans-serif\",\n          fontSize: 14,\n        }}\n        item={StickyItem}\n        keepMounted={[activeIndex]}\n        onScroll={() => {\n          if (!ref.current) return;\n          const start = ref.current.findItemIndex(ref.current.scrollOffset);\n          const activeStickyIndex = [...stickyIndexes]\n            .reverse()\n            .find((index) => start >= index)!;\n          setActiveIndex(activeStickyIndex);\n        }}\n      >\n        {rows.map((row, i) =>\n          row.type === \"header\" ? (\n            <div\n              key={i}\n              style={{\n                height: stickyItemHeight,\n                display: \"flex\",\n                alignItems: \"center\",\n                padding: \"0 16px\",\n                background: \"#f3f4f6\",\n                borderBottom: \"solid 1px #e5e7eb\",\n                color: \"#6b7280\",\n                fontSize: 13,\n                fontWeight: 600,\n              }}\n            >\n              {row.letter}\n            </div>\n          ) : (\n            <div\n              key={i}\n              style={{\n                height: 48,\n                display: \"flex\",\n                alignItems: \"center\",\n                padding: \"0 16px\",\n                borderBottom: \"solid 1px #f0f0f0\",\n                background: \"#fff\",\n              }}\n            >\n              {row.name}\n            </div>\n          ),\n        )}\n      </VList>\n    </StickyIndexContext.Provider>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const ref = useRef<VListHandle>(null);\n  const [activeIndex, setActiveIndex] = useState(0);\n  return (\n    <StickyIndexContext.Provider value={activeIndex}>\n      <VList\n        ref={ref}\n        style={{\n          height: \"100vh\",\n          fontFamily: \"system-ui, sans-serif\",\n          fontSize: 14,\n        }}\n        item={StickyItem}\n        keepMounted={[activeIndex]}\n        onScroll={() => {\n          if (!ref.current) return;\n          const start = ref.current.findItemIndex(ref.current.scrollOffset);\n          const activeStickyIndex = [...stickyIndexes]\n            .reverse()\n            .find((index) => start >= index)!;\n          setActiveIndex(activeStickyIndex);\n        }}\n      >\n        {rows.map((row, i) =>\n          row.type === \"header\" ? (\n            <div\n              key={i}\n              style={{\n                height: stickyItemHeight,\n                display: \"flex\",\n                alignItems: \"center\",\n                padding: \"0 16px\",\n                background: \"#f3f4f6\",\n                borderBottom: \"solid 1px #e5e7eb\",\n                color: \"#6b7280\",\n                fontSize: 13,\n                fontWeight: 600,\n              }}\n            >\n              {row.letter}\n            </div>\n          ) : (\n            <div\n              key={i}\n              style={{\n                height: 48,\n                display: \"flex\",\n                alignItems: \"center\",\n                padding: \"0 16px\",\n                borderBottom: \"solid 1px #f0f0f0\",\n                background: \"#fff\",\n              }}\n            >\n              {row.name}\n            </div>\n          ),\n        )}\n      </VList>\n    </StickyIndexContext.Provider>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

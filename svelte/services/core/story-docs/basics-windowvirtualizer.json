@@ -1,0 +1,30 @@
+{
+  "components": {
+    "basics-windowvirtualizer": {
+      "id": "basics-windowvirtualizer",
+      "name": "WindowVirtualizer",
+      "path": "./stories/svelte/basics/WindowVirtualizer.stories.ts",
+      "stories": {
+        "basics-windowvirtualizer--default": {
+          "id": "basics-windowvirtualizer--default",
+          "name": "Default",
+          "snippet": "<script>\n  import { WindowVirtualizer } from '../../../src/svelte';\n</script>\n\n<WindowVirtualizer />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { WindowVirtualizer } from '../../../src/svelte';\n</script>\n\n<WindowVirtualizer",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

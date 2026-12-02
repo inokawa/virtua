@@ -1,0 +1,44 @@
+{
+  "components": {
+    "basics-vgrid": {
+      "id": "basics-vgrid",
+      "name": "VGrid",
+      "path": "./stories/vue/basics/VGrid.stories.ts",
+      "stories": {
+        "basics-vgrid--default": {
+          "id": "basics-vgrid--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport DefaultComponent from './VGridDefault.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DefaultComponent from './VGridDefault.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        },
+        "basics-vgrid--pinned": {
+          "id": "basics-vgrid--pinned",
+          "name": "Pinned",
+          "snippet": "<script lang=\"ts\" setup>\nimport PinnedComponent from './VGridPinned.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport PinnedComponent from './VGridPinned.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        },
+        "basics-vgrid--columns": {
+          "id": "basics-vgrid--columns",
+          "name": "Columns",
+          "snippet": "<script lang=\"ts\" setup>\nimport ColumnsComponent from './VGridColumns.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ColumnsComponent from './VGridColumns.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        },
+        "basics-vgrid--scroll-to": {
+          "id": "basics-vgrid--scroll-to",
+          "name": "Scroll To",
+          "snippet": "<script lang=\"ts\" setup>\nimport ScrollToComponent from './VGridScrollTo.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ScrollToComponent from './VGridScrollTo.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

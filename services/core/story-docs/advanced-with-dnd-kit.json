@@ -1,0 +1,21 @@
+{
+  "components": {
+    "advanced-with-dnd-kit": {
+      "id": "advanced-with-dnd-kit",
+      "name": "VList",
+      "path": "./stories/react/advanced/With dnd-kit.stories.tsx",
+      "import": "import { DragDropProvider, DragOverlay } from '@dnd-kit/react';\nimport { VList } from 'virtua';",
+      "stories": {
+        "advanced-with-dnd-kit--default": {
+          "id": "advanced-with-dnd-kit--default",
+          "name": "With dnd-kit",
+          "snippet": "const Default = () => {\n  const [items, setItems] = useState(() =>\n    Array.from({ length: 1000 }).map((_, i) => i + 1),\n  );\n  const itemsBeforeDrag = useRef(items);\n\n  return (\n    <DragDropProvider\n      onDragStart={() => {\n        itemsBeforeDrag.current = items;\n      }}\n      onDragOver={(event) => {\n        // Reorder the items while dragging instead of on drag end. The\n        // default optimistic sorting only moves the elements that are\n        // currently rendered, which doesn't work in a virtualized list where\n        // items outside of the viewport are unmounted.\n        setItems((items) => move(items, event));\n      }}\n      onDragEnd={(event) => {\n        if (event.canceled) {\n          setItems(itemsBeforeDrag.current);\n        }\n      }}\n    >\n      <VList style={{ width: 400, height: 600 }}>\n        {items.map((id, index) => (\n          <SortableItem key={id} id={id} index={index} />\n        ))}\n      </VList>\n      <DragOverlay\n        // The drop animation would show the row twice while it plays: the\n        // overlay flies in while the source row is already back in place.\n        // Revealing the source only after the animation instead flashes an\n        // empty row, because the overlay is hidden a frame before React\n        // rerenders. Dropping instantly avoids both.\n        dropAnimation={null}\n      >\n        {(source) => <Item id={source.id} />}\n      </DragOverlay>\n    </DragDropProvider>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const [items, setItems] = useState(() =>\n    Array.from({ length: 1000 }).map((_, i) => i + 1),\n  );\n  const itemsBeforeDrag = useRef(items);\n\n  return (\n    <DragDropProvider\n      onDragStart={() => {\n        itemsBeforeDrag.current = items;\n      }}\n      onDragOver={(event) => {\n        // Reorder the items while dragging instead of on drag end. The\n        // default optimistic sorting only moves the elements that are\n        // currently rendered, which doesn't work in a virtualized list where\n        // items outside of the viewport are unmounted.\n        setItems((items) => move(items, event));\n      }}\n      onDragEnd={(event) => {\n        if (event.canceled) {\n          setItems(itemsBeforeDrag.current);\n        }\n      }}\n    >\n      <VList style={{ width: 400, height: 600 }}>\n        {items.map((id, index) => (\n          <SortableItem key={id} id={id} index={index} />\n        ))}\n      </VList>\n      <DragOverlay\n        // The drop animation would show the row twice while it plays: the\n        // overlay flies in while the source row is already back in place.\n        // Revealing the source only after the animation instead flashes an\n        // empty row, because the overlay is hidden a frame before React\n        // rerenders. Dropping instantly avoids both.\n        dropAnimation={null}\n      >\n        {(source) => <Item id={source.id} />}\n      </DragOverlay>\n    </DragDropProvider>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

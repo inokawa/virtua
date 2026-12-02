@@ -1,0 +1,36 @@
+{
+  "components": {
+    "basics-vlist": {
+      "id": "basics-vlist",
+      "name": "VList",
+      "path": "./stories/angular/basics/VList.stories.ts",
+      "stories": {
+        "basics-vlist--default": {
+          "id": "basics-vlist--default",
+          "name": "Default",
+          "snippet": "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-default></story-default>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-default></story-default>`,\n})\nexport class DemoComponent {}"
+          ]
+        },
+        "basics-vlist--horizontal": {
+          "id": "basics-vlist--horizontal",
+          "name": "Horizontal",
+          "snippet": "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-horizontal></story-horizontal>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-horizontal></story-horizontal>`,\n})\nexport class DemoComponent {}"
+          ]
+        },
+        "basics-vlist--controls": {
+          "id": "basics-vlist--controls",
+          "name": "Controls",
+          "snippet": "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-controls></story-controls>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-controls></story-controls>`,\n})\nexport class DemoComponent {}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

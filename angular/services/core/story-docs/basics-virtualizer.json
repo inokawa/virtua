@@ -1,0 +1,36 @@
+{
+  "components": {
+    "basics-virtualizer": {
+      "id": "basics-virtualizer",
+      "name": "Virtualizer",
+      "path": "./stories/angular/basics/Virtualizer.stories.ts",
+      "stories": {
+        "basics-virtualizer--header-and-footer": {
+          "id": "basics-virtualizer--header-and-footer",
+          "name": "Header And Footer",
+          "snippet": "import { Component } from '@angular/core';\nimport { Virtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [Virtualizer],\n  template: `<story-header-and-footer></story-header-and-footer>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { Virtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [Virtualizer],\n  template: `<story-header-and-footer></story-header-and-footer>`,\n})\nexport class DemoComponent {}"
+          ]
+        },
+        "basics-virtualizer--nested": {
+          "id": "basics-virtualizer--nested",
+          "name": "Nested",
+          "snippet": "import { Component } from '@angular/core';\nimport { Virtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [Virtualizer],\n  template: `<story-nested></story-nested>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { Virtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [Virtualizer],\n  template: `<story-nested></story-nested>`,\n})\nexport class DemoComponent {}"
+          ]
+        },
+        "basics-virtualizer--reverse": {
+          "id": "basics-virtualizer--reverse",
+          "name": "Reverse",
+          "snippet": "import { Component } from '@angular/core';\nimport { Virtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [Virtualizer],\n  template: `<story-reverse></story-reverse>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { Virtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [Virtualizer],\n  template: `<story-reverse></story-reverse>`,\n})\nexport class DemoComponent {}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,575 @@
+{
+  "components": {
+    "basics-vgrid": {
+      "id": "basics-vgrid",
+      "path": "./stories/angular/basics/VGrid.stories.ts",
+      "name": "VGrid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridHandle}.\n\nThe host element is the scrollable viewport of the grid.",
+      "jsDocTags": {},
+      "argTypes": {
+        "horizontalScrollOffset": {
+          "name": "horizontalScrollOffset",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollHeight": {
+          "name": "scrollHeight",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollWidth": {
+          "name": "scrollWidth",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "verticalScrollOffset": {
+          "name": "verticalScrollOffset",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "viewportHeight": {
+          "name": "viewportHeight",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "viewportWidth": {
+          "name": "viewportWidth",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "ariaSort": {
+          "name": "ariaSort",
+          "description": "The header cell of the sorted column or row, and the sort order (`aria-sort`).",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "GridCellType & { order: \"ascending\" | \"descending\" | \"other\" }"
+            },
+            "defaultValue": {}
+          }
+        },
+        "bufferSize": {
+          "name": "bufferSize",
+          "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank cells in fast scrolling.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 200
+            }
+          }
+        },
+        "cols": {
+          "name": "cols",
+          "description": "The columns of the grid. See {@link GridAxis} for the accepted values.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "GridAxis<C>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "colWidth": {
+          "name": "colWidth",
+          "description": "The widths of the columns. See {@link GridSize} for the accepted values.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "GridSize<C>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "footerCols": {
+          "name": "footerCols",
+          "description": "The number of the trailing columns pinned to the end.\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 0
+            }
+          }
+        },
+        "footerRows": {
+          "name": "footerRows",
+          "description": "The number of the trailing rows pinned to the end.\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 0
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "The gap between the rows and the columns in pixels, which is not included in the sizes. Must not be changed after mount.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 0
+            }
+          }
+        },
+        "headerCols": {
+          "name": "headerCols",
+          "description": "The number of the leading columns pinned to the start, the last of which is the row header (`role=\"rowheader\"`).\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 0
+            }
+          }
+        },
+        "headerRows": {
+          "name": "headerRows",
+          "description": "The number of the leading rows pinned to the start, which are the column headers (`role=\"columnheader\"`).\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 0
+            }
+          }
+        },
+        "keepMounted": {
+          "name": "keepMounted",
+          "description": "List of cells that should be always mounted, even when off screen.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "readonly GridCellType[]"
+            },
+            "defaultValue": {}
+          }
+        },
+        "rowHeight": {
+          "name": "rowHeight",
+          "description": "The heights of the rows. See {@link GridSize} for the accepted values.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "GridSize<R>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "The rows of the grid. See {@link GridAxis} for the accepted values.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "GridAxis<R>"
+            },
+            "defaultValue": {}
+          }
+        },
+        "sectionRows": {
+          "name": "sectionRows",
+          "description": "Indexes of the rows which start sections. A section lasts until the next section row or the footer rows, and its first row sticks below the header rows while the section is scrolled through.\n\n**The section rows are rendered over the other cells while they stick, so give them an opaque background.**",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "readonly number[]"
+            },
+            "defaultValue": {}
+          }
+        },
+        "spans": {
+          "name": "spans",
+          "description": "Cells merged over multiple rows and/or columns. See {@link GridSpan} for the accepted values.\n\nThe cell at the origin is stretched over the merged area, and the other cells in it are not rendered. Spans must not overlap each other or cross the boundaries of the pinned rows/columns or the sections. A spanning cell is not measured for `\"auto\"` sizes on the axes it spans, and doesn't enlarge those tracks.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "readonly GridSpan[]"
+            },
+            "defaultValue": {}
+          }
+        },
+        "ssrColCount": {
+          "name": "ssrColCount",
+          "description": "A prop for SSR. If set, the specified amount of columns will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**Set `ssrRowCount` too, as a cell is mounted only when both its row and its column are.**",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "ssrRowCount": {
+          "name": "ssrRowCount",
+          "description": "A prop for SSR. If set, the specified amount of rows will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**Set `ssrColCount` too, as a cell is mounted only when both its row and its column are.**",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "horizontalScrolled": {
+          "name": "horizontalScrolled",
+          "description": "Emitted whenever the horizontal scroll offset changes. The value is current scrollLeft, which is always positive even in RTL.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "horizontalScrolled",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "resized": {
+          "name": "resized",
+          "description": "Emitted when the size of the viewport or the items changes.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "resized",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollEnded": {
+          "name": "scrollEnded",
+          "description": "Emitted when scrolling stops.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "scrollEnded",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "verticalScrolled": {
+          "name": "verticalScrolled",
+          "description": "Emitted whenever the vertical scroll offset changes. The value is current scrollTop.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "verticalScrolled",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "findColIndex": {
+          "name": "findColIndex",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(offset: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "findRowIndex": {
+          "name": "findRowIndex",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(offset: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "getColOffset": {
+          "name": "getColOffset",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(index: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "getColSize": {
+          "name": "getColSize",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(index: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "getRowOffset": {
+          "name": "getRowOffset",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(index: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "getRowSize": {
+          "name": "getRowSize",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(index: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "ngOnInit": {
+          "name": "ngOnInit",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollBy": {
+          "name": "scrollBy",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "({\n    vertical,\n    horizontal,\n  }: { vertical?: number; horizontal?: number; }) => void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollTo": {
+          "name": "scrollTo",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "({\n    vertical,\n    horizontal,\n  }: { vertical?: number; horizontal?: number; }) => void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollToIndex": {
+          "name": "scrollToIndex",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(opts: GridScrollToIndexOpts) => void"
+            },
+            "defaultValue": {}
+          }
+        }
+      },
+      "apiDescription": "## Inputs\n\n```\nexport type VGridInputs = {\n  /** The header cell of the sorted column or row, and the sort order (`aria-sort`). */\n  ariaSort?: GridCellType & { order: \"ascending\" | \"descending\" | \"other\" };\n  /**\n   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank cells in fast scrolling.\n   *\n   * @default 200\n   */\n  bufferSize?: number;\n  /** The columns of the grid. See {@link GridAxis} for the accepted values. */\n  cols: GridAxis<C>;\n  /** The widths of the columns. See {@link GridSize} for the accepted values. */\n  colWidth: GridSize<C>;\n  /**\n   * The number of the trailing columns pinned to the end.\n   *\n   * **The pinned cells are rendered over the other cells, so give them an opaque background.**\n   *\n   * @default 0\n   */\n  footerCols?: number;\n  /**\n   * The number of the trailing rows pinned to the end.\n   *\n   * **The pinned cells are rendered over the other cells, so give them an opaque background.**\n   *\n   * @default 0\n   */\n  footerRows?: number;\n  /**\n   * The gap between the rows and the columns in pixels, which is not included in the sizes. Must not be changed after mount.\n   *\n   * @default 0\n   */\n  gap?: number;\n  /**\n   * The number of the leading columns pinned to the start, the last of which is the row header (`role=\"rowheader\"`).\n   *\n   * **The pinned cells are rendered over the other cells, so give them an opaque background.**\n   *\n   * @default 0\n   */\n  headerCols?: number;\n  /**\n   * The number of the leading rows pinned to the start, which are the column headers (`role=\"columnheader\"`).\n   *\n   * **The pinned cells are rendered over the other cells, so give them an opaque background.**\n   *\n   * @default 0\n   */\n  headerRows?: number;\n  /** List of cells that should be always mounted, even when off screen. */\n  keepMounted?: readonly GridCellType[];\n  /** The heights of the rows. See {@link GridSize} for the accepted values. */\n  rowHeight: GridSize<R>;\n  /** The rows of the grid. See {@link GridAxis} for the accepted values. */\n  rows: GridAxis<R>;\n  /**\n   * Indexes of the rows which start sections. A section lasts until the next section row or the footer rows, and its first row sticks below the header rows while the section is scrolled through.\n   *\n   * **The section rows are rendered over the other cells while they stick, so give them an opaque background.**\n   */\n  sectionRows?: readonly number[];\n  /**\n   * Cells merged over multiple rows and/or columns. See {@link GridSpan} for the accepted values.\n   *\n   * The cell at the origin is stretched over the merged area, and the other cells in it are not rendered. Spans must not overlap each other or cross the boundaries of the pinned rows/columns or the sections. A spanning cell is not measured for `\"auto\"` sizes on the axes it spans, and doesn't enlarge those tracks.\n   */\n  spans?: readonly GridSpan[];\n  /**\n   * A prop for SSR. If set, the specified amount of columns will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n   *\n   * **Set `ssrRowCount` too, as a cell is mounted only when both its row and its column are.**\n   */\n  ssrColCount?: number;\n  /**\n   * A prop for SSR. If set, the specified amount of rows will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n   *\n   * **Set `ssrColCount` too, as a cell is mounted only when both its row and its column are.**\n   */\n  ssrRowCount?: number;\n}\n```\n\n## Outputs\n\n```\nexport type VGridOutputs = {\n  /** Emitted whenever the horizontal scroll offset changes. The value is current scrollLeft, which is always positive even in RTL. */\n  horizontalScrolled: number;\n  /** Emitted when the size of the viewport or the items changes. */\n  resized: void;\n  /** Emitted when scrolling stops. */\n  scrollEnded: void;\n  /** Emitted whenever the vertical scroll offset changes. The value is current scrollTop. */\n  verticalScrolled: number;\n}\n```",
+      "angularComponentMeta": {
+        "name": "VGrid",
+        "selector": "virtua-vgrid",
+        "standalone": true,
+        "inputs": [
+          "ariaSort",
+          "bufferSize",
+          "cols",
+          "colWidth",
+          "footerCols",
+          "footerRows",
+          "gap",
+          "headerCols",
+          "headerRows",
+          "keepMounted",
+          "rowHeight",
+          "rows",
+          "sectionRows",
+          "spans",
+          "ssrColCount",
+          "ssrRowCount"
+        ],
+        "outputs": [
+          "horizontalScrolled",
+          "resized",
+          "scrollEnded",
+          "verticalScrolled"
+        ],
+        "enums": []
+      },
+      "renderer": "angular"
+    }
+  }
+}

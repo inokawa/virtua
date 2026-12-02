@@ -1,0 +1,303 @@
+{
+  "components": {
+    "basics-windowvirtualizer": {
+      "id": "basics-windowvirtualizer",
+      "path": "./stories/angular/basics/WindowVirtualizer.stories.ts",
+      "name": "WindowVirtualizer",
+      "description": "{@link Virtualizer} controlled by the window scrolling. See {@link WindowVirtualizerHandle}.\n\nThe host element is the container of the items. Use the attribute selector to change its tag,\nlike `<ul virtuaWindowVirtualizer [data]=\"data\">`.",
+      "jsDocTags": {},
+      "argTypes": {
+        "cache": {
+          "name": "cache",
+          "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowVirtualizerHandle.cache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+          "type": {
+            "name": "other",
+            "value": "empty-enum"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "CacheSnapshot"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollOffset": {
+          "name": "scrollOffset",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "viewportSize": {
+          "name": "viewportSize",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "properties",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "bufferSize": {
+          "name": "bufferSize",
+          "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": 200
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "The data items rendered by this component.",
+          "type": {
+            "name": "other",
+            "value": "empty-enum",
+            "required": true
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "readonly T[]"
+            },
+            "defaultValue": {}
+          }
+        },
+        "getKey": {
+          "name": "getKey",
+          "description": "Function that returns the key of an item in the list. It's recommended to specify whenever possible for performance.",
+          "type": {
+            "name": "function"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "(data: T, index: number) => string | number"
+            },
+            "defaultValue": {
+              "summary": "defaultGetKey (returns index of item)"
+            }
+          }
+        },
+        "horizontal": {
+          "name": "horizontal",
+          "description": "If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list.",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": false
+            }
+          }
+        },
+        "itemSize": {
+          "name": "itemSize",
+          "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "shift": {
+          "name": "shift",
+          "description": "Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.\n\n**Do not set true in any other case, as it can cause unexpected behavior.**",
+          "type": {
+            "name": "boolean"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": false
+            }
+          }
+        },
+        "ssrCount": {
+          "name": "ssrCount",
+          "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.",
+          "type": {
+            "name": "number"
+          },
+          "table": {
+            "category": "inputs",
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "resized": {
+          "name": "resized",
+          "description": "Emitted when the size of the viewport or the items changes.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "resized",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrolled": {
+          "name": "scrolled",
+          "description": "Emitted whenever scroll offset changes.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "scrolled",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollEnded": {
+          "name": "scrollEnded",
+          "description": "Emitted when scrolling stops.",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "action": "scrollEnded",
+          "table": {
+            "category": "outputs",
+            "type": {
+              "summary": "void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "findItemIndex": {
+          "name": "findItemIndex",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(offset: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "getItemOffset": {
+          "name": "getItemOffset",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(index: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "getItemSize": {
+          "name": "getItemSize",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(index: number) => number"
+            },
+            "defaultValue": {}
+          }
+        },
+        "ngOnInit": {
+          "name": "ngOnInit",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {}
+          }
+        },
+        "scrollToIndex": {
+          "name": "scrollToIndex",
+          "type": {
+            "name": "other",
+            "value": "void"
+          },
+          "table": {
+            "category": "methods",
+            "type": {
+              "summary": "(index: number, opts?: ScrollToIndexOpts) => void"
+            },
+            "defaultValue": {}
+          }
+        }
+      },
+      "apiDescription": "## Inputs\n\n```\nexport type WindowVirtualizerInputs = {\n  /**\n   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowVirtualizerHandle.cache}.\n   *\n   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**\n   */\n  cache?: CacheSnapshot;\n  /**\n   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.\n   *\n   * @default 200\n   */\n  bufferSize?: number;\n  /** The data items rendered by this component. */\n  data: readonly T[];\n  /**\n   * Function that returns the key of an item in the list. It's recommended to specify whenever possible for performance.\n   *\n   * @default defaultGetKey (returns index of item)\n   */\n  getKey?: (data: T, index: number) => string | number;\n  /**\n   * If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list.\n   *\n   * @default false\n   */\n  horizontal?: boolean;\n  /**\n   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n   *\n   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n   * - If set, you can opt out estimation and use the value as initial item size.\n   */\n  itemSize?: number;\n  /**\n   * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.\n   *\n   * **Do not set true in any other case, as it can cause unexpected behavior.**\n   *\n   * @default false\n   */\n  shift?: boolean;\n  /** A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0. */\n  ssrCount?: number;\n}\n```\n\n## Outputs\n\n```\nexport type WindowVirtualizerOutputs = {\n  /** Emitted when the size of the viewport or the items changes. */\n  resized: void;\n  /** Emitted whenever scroll offset changes. */\n  scrolled: void;\n  /** Emitted when scrolling stops. */\n  scrollEnded: void;\n}\n```",
+      "angularComponentMeta": {
+        "name": "WindowVirtualizer",
+        "selector": "virtua-window-virtualizer, [virtuaWindowVirtualizer]",
+        "standalone": true,
+        "inputs": [
+          "bufferSize",
+          "cache",
+          "data",
+          "getKey",
+          "horizontal",
+          "itemSize",
+          "shift",
+          "ssrCount"
+        ],
+        "outputs": [
+          "resized",
+          "scrolled",
+          "scrollEnded"
+        ],
+        "enums": []
+      },
+      "renderer": "angular"
+    }
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "v": 1,
+  "components": {
+    "basics-vlist": {
+      "id": "basics-vlist",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-vlist.json#/components/basics-vlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-vlist.json#/components/basics-vlist"
+      }
+    },
+    "basics-virtualizer": {
+      "id": "basics-virtualizer",
+      "name": "Virtualizer",
+      "description": "Customizable list virtualizer for advanced usage. See {@link VirtualizerProps} and {@link VirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-virtualizer.json#/components/basics-virtualizer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-virtualizer.json#/components/basics-virtualizer"
+      }
+    },
+    "basics-windowvirtualizer": {
+      "id": "basics-windowvirtualizer",
+      "name": "WindowVirtualizer",
+      "description": "{@link Virtualizer} controlled by the window scrolling. See {@link WindowVirtualizerProps} and {@link WindowVirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-windowvirtualizer.json#/components/basics-windowvirtualizer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-windowvirtualizer.json#/components/basics-windowvirtualizer"
+      }
+    },
+    "basics-vgrid": {
+      "id": "basics-vgrid",
+      "name": "VGrid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-vgrid.json#/components/basics-vgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-vgrid.json#/components/basics-vgrid"
+      }
+    },
+    "basics-vmasonry": {
+      "id": "basics-vmasonry",
+      "name": "VMasonry",
+      "description": "Virtualized masonry component. See {@link VMasonryProps} and {@link VMasonryHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-vmasonry.json#/components/basics-vmasonry"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-vmasonry.json#/components/basics-vmasonry"
+      }
+    },
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "description": "{@link VMasonry} controlled by the window scrolling. See {@link WindowMasonryProps} and {@link WindowMasonryHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-windowmasonry.json#/components/basics-windowmasonry"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-windowmasonry.json#/components/basics-windowmasonry"
+      }
+    },
+    "advanced-chat": {
+      "id": "advanced-chat",
+      "name": "Virtualizer",
+      "description": "Customizable list virtualizer for advanced usage. See {@link VirtualizerProps} and {@link VirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-chat.json#/components/advanced-chat"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-chat.json#/components/advanced-chat"
+      }
+    },
+    "advanced-chatbot": {
+      "id": "advanced-chatbot",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-chatbot.json#/components/advanced-chatbot"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-chatbot.json#/components/advanced-chatbot"
+      }
+    },
+    "advanced-comment-thread": {
+      "id": "advanced-comment-thread",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-comment-thread.json#/components/advanced-comment-thread"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-comment-thread.json#/components/advanced-comment-thread"
+      }
+    },
+    "advanced-datatable": {
+      "id": "advanced-datatable",
+      "name": "VGrid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-datatable.json#/components/advanced-datatable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-datatable.json#/components/advanced-datatable"
+      }
+    },
+    "advanced-datepicker": {
+      "id": "advanced-datepicker",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-datepicker.json#/components/advanced-datepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-datepicker.json#/components/advanced-datepicker"
+      }
+    },
+    "advanced-deck": {
+      "id": "advanced-deck",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-deck.json#/components/advanced-deck"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-deck.json#/components/advanced-deck"
+      }
+    },
+    "advanced-feed": {
+      "id": "advanced-feed",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-feed.json#/components/advanced-feed"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-feed.json#/components/advanced-feed"
+      }
+    },
+    "advanced-gallery": {
+      "id": "advanced-gallery",
+      "name": "VMasonry",
+      "description": "Virtualized masonry component. See {@link VMasonryProps} and {@link VMasonryHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-gallery.json#/components/advanced-gallery"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-gallery.json#/components/advanced-gallery"
+      }
+    },
+    "advanced-infinite-carousel": {
+      "id": "advanced-infinite-carousel",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-infinite-carousel.json#/components/advanced-infinite-carousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-infinite-carousel.json#/components/advanced-infinite-carousel"
+      }
+    },
+    "advanced-keep-offscreen-items": {
+      "id": "advanced-keep-offscreen-items",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-keep-offscreen-items.json#/components/advanced-keep-offscreen-items"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-keep-offscreen-items.json#/components/advanced-keep-offscreen-items"
+      }
+    },
+    "advanced-search": {
+      "id": "advanced-search",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-search.json#/components/advanced-search"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-search.json#/components/advanced-search"
+      }
+    },
+    "advanced-spreadsheet": {
+      "id": "advanced-spreadsheet",
+      "name": "VGrid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-spreadsheet.json#/components/advanced-spreadsheet"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-spreadsheet.json#/components/advanced-spreadsheet"
+      }
+    },
+    "advanced-sticky-group": {
+      "id": "advanced-sticky-group",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-sticky-group.json#/components/advanced-sticky-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-sticky-group.json#/components/advanced-sticky-group"
+      }
+    },
+    "advanced-timeline": {
+      "id": "advanced-timeline",
+      "name": "VGrid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-timeline.json#/components/advanced-timeline"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-timeline.json#/components/advanced-timeline"
+      }
+    },
+    "advanced-with-base-ui": {
+      "id": "advanced-with-base-ui",
+      "name": "Virtualizer",
+      "description": "Customizable list virtualizer for advanced usage. See {@link VirtualizerProps} and {@link VirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-base-ui.json#/components/advanced-with-base-ui"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-base-ui.json#/components/advanced-with-base-ui"
+      }
+    },
+    "advanced-with-dnd-kit": {
+      "id": "advanced-with-dnd-kit",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-dnd-kit.json#/components/advanced-with-dnd-kit"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-dnd-kit.json#/components/advanced-with-dnd-kit"
+      }
+    },
+    "advanced-with-material-ui": {
+      "id": "advanced-with-material-ui",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-material-ui.json#/components/advanced-with-material-ui"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-material-ui.json#/components/advanced-with-material-ui"
+      }
+    },
+    "advanced-with-motion": {
+      "id": "advanced-with-motion",
+      "name": "Virtualizer",
+      "description": "Customizable list virtualizer for advanced usage. See {@link VirtualizerProps} and {@link VirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-motion.json#/components/advanced-with-motion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-motion.json#/components/advanced-with-motion"
+      }
+    },
+    "advanced-with-pragmatic-drag-and-drop": {
+      "id": "advanced-with-pragmatic-drag-and-drop",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-pragmatic-drag-and-drop.json#/components/advanced-with-pragmatic-drag-and-drop"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-pragmatic-drag-and-drop.json#/components/advanced-with-pragmatic-drag-and-drop"
+      }
+    },
+    "advanced-with-pretext": {
+      "id": "advanced-with-pretext",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-pretext.json#/components/advanced-with-pretext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-pretext.json#/components/advanced-with-pretext"
+      }
+    },
+    "advanced-with-radix-ui": {
+      "id": "advanced-with-radix-ui",
+      "name": "Virtualizer",
+      "description": "Customizable list virtualizer for advanced usage. See {@link VirtualizerProps} and {@link VirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-radix-ui.json#/components/advanced-with-radix-ui"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-radix-ui.json#/components/advanced-with-radix-ui"
+      }
+    },
+    "advanced-with-tanstack-table": {
+      "id": "advanced-with-tanstack-table",
+      "name": "VGrid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-with-tanstack-table.json#/components/advanced-with-tanstack-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-with-tanstack-table.json#/components/advanced-with-tanstack-table"
+      }
+    },
+    "comparisons-compare": {
+      "id": "comparisons-compare",
+      "name": "DynamicItem",
+      "docgen": {
+        "$ref": "../services/core/docgen/comparisons-compare.json#/components/comparisons-compare"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/comparisons-compare.json#/components/comparisons-compare"
+      }
+    },
+    "comparisons-react-virtual": {
+      "id": "comparisons-react-virtual",
+      "name": "ReactVirtualList",
+      "docgen": {
+        "$ref": "../services/core/docgen/comparisons-react-virtual.json#/components/comparisons-react-virtual"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/comparisons-react-virtual.json#/components/comparisons-react-virtual"
+      }
+    },
+    "comparisons-react-virtualized": {
+      "id": "comparisons-react-virtualized",
+      "name": "ReactVirtualizedList",
+      "docgen": {
+        "$ref": "../services/core/docgen/comparisons-react-virtualized.json#/components/comparisons-react-virtualized"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/comparisons-react-virtualized.json#/components/comparisons-react-virtualized"
+      }
+    },
+    "comparisons-react-virtuoso": {
+      "id": "comparisons-react-virtuoso",
+      "name": "ReactVirtuosoList",
+      "docgen": {
+        "$ref": "../services/core/docgen/comparisons-react-virtuoso.json#/components/comparisons-react-virtuoso"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/comparisons-react-virtuoso.json#/components/comparisons-react-virtuoso"
+      }
+    },
+    "comparisons-react-window": {
+      "id": "comparisons-react-window",
+      "name": "ReactWindowList",
+      "docgen": {
+        "$ref": "../services/core/docgen/comparisons-react-window.json#/components/comparisons-react-window"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/comparisons-react-window.json#/components/comparisons-react-window"
+      }
+    },
+    "comparisons-virtua": {
+      "id": "comparisons-virtua",
+      "name": "VirtuaList",
+      "docgen": {
+        "$ref": "../services/core/docgen/comparisons-virtua.json#/components/comparisons-virtua"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/comparisons-virtua.json#/components/comparisons-virtua"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

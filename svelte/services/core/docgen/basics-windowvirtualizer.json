@@ -1,0 +1,244 @@
+{
+  "components": {
+    "basics-windowvirtualizer": {
+      "id": "basics-windowvirtualizer",
+      "name": "WindowVirtualizer",
+      "path": "./stories/svelte/basics/WindowVirtualizer.stories.ts",
+      "jsDocTags": {},
+      "renderer": "svelte",
+      "description": "{@link Virtualizer} controlled by the window scrolling. See {@link WindowVirtualizerProps} and {@link WindowVirtualizerHandle}.",
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "The data items rendered by this component.",
+          "type": {
+            "name": "other",
+            "value": "readonly T[]",
+            "required": true
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "readonly T[]"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The elements renderer snippet.",
+          "type": {
+            "name": "other",
+            "value": "Snippet<[item: T, index: number]>",
+            "required": true
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "Snippet<[item: T, index: number]>"
+            },
+            "defaultValue": {},
+            "category": "slots"
+          }
+        },
+        "getKey": {
+          "name": "getKey",
+          "description": "Function that returns the key of an item in the list. It's recommended to specify whenever possible for performance.",
+          "type": {
+            "name": "function",
+            "raw": "(data: T, index: number) => string | number",
+            "required": false
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "(data: T, index: number) => string | number"
+            },
+            "defaultValue": {
+              "summary": "function"
+            },
+            "category": "properties",
+            "jsDocTags": {
+              "default": [
+                "defaultGetKey (returns index of item)"
+              ]
+            }
+          }
+        },
+        "bufferSize": {
+          "name": "bufferSize",
+          "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties",
+            "jsDocTags": {
+              "defaultValue": [
+                "200"
+              ]
+            }
+          }
+        },
+        "itemSize": {
+          "name": "itemSize",
+          "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "ssrCount": {
+          "name": "ssrCount",
+          "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.",
+          "type": {
+            "name": "number",
+            "required": false
+          },
+          "control": {
+            "type": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "shift": {
+          "name": "shift",
+          "description": "Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.\n\n**Do not set true in any other case, as it can cause unexpected behavior.**",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "control": {
+            "type": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "horizontal": {
+          "name": "horizontal",
+          "description": "If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list.",
+          "type": {
+            "name": "boolean",
+            "required": false
+          },
+          "control": {
+            "type": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "properties"
+          }
+        },
+        "cache": {
+          "name": "cache",
+          "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowVirtualizerHandle.getCache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+          "type": {
+            "name": "other",
+            "value": "CacheSnapshot",
+            "required": false
+          },
+          "control": {
+            "type": "object"
+          },
+          "table": {
+            "type": {
+              "summary": "CacheSnapshot"
+            },
+            "defaultValue": {},
+            "category": "properties"
+          }
+        },
+        "onscroll": {
+          "name": "onscroll",
+          "description": "Callback invoked whenever scroll offset changes.",
+          "type": {
+            "name": "function",
+            "raw": "() => void",
+            "required": false
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {},
+            "category": "events"
+          }
+        },
+        "onscrollend": {
+          "name": "onscrollend",
+          "description": "Callback invoked when scrolling stops.",
+          "type": {
+            "name": "function",
+            "raw": "() => void",
+            "required": false
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {},
+            "category": "events"
+          }
+        },
+        "onresize": {
+          "name": "onresize",
+          "description": "Callback invoked when the size of the viewport or the items changes.",
+          "type": {
+            "name": "function",
+            "raw": "() => void",
+            "required": false
+          },
+          "control": false,
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "defaultValue": {},
+            "category": "events"
+          }
+        }
+      },
+      "apiDescription": "## Props\n\n```\nexport type WindowVirtualizerProps<T> = {\n  /** The data items rendered by this component. */\n  data: readonly T[];\n  /** The elements renderer snippet. */\n  children: Snippet<[item: T, index: number]>;\n  /** Function that returns the key of an item in the list. It's recommended to specify whenever possible for performance. */\n  getKey?: (data: T, index: number) => string | number = function;\n  /**\n   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.\n   *\n   * @defaultValue 200\n   */\n  bufferSize?: number;\n  /**\n   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n   *\n   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n   * - If set, you can opt out estimation and use the value as initial item size.\n   */\n  itemSize?: number;\n  /** A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0. */\n  ssrCount?: number;\n  /**\n   * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.\n   *\n   * **Do not set true in any other case, as it can cause unexpected behavior.**\n   */\n  shift?: boolean = false;\n  /** If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list. */\n  horizontal?: boolean = false;\n  /**\n   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowVirtualizerHandle.getCache}.\n   *\n   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**\n   */\n  cache?: CacheSnapshot;\n  /** Callback invoked whenever scroll offset changes. */\n  onscroll?: () => void;\n  /** Callback invoked when scrolling stops. */\n  onscrollend?: () => void;\n  /** Callback invoked when the size of the viewport or the items changes. */\n  onresize?: () => void;\n}\n```"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "components": {
+    "basics-windowvirtualizer": {
+      "id": "basics-windowvirtualizer",
+      "name": "WindowVirtualizer",
+      "path": "./stories/angular/basics/WindowVirtualizer.stories.ts",
+      "stories": {
+        "basics-windowvirtualizer--default": {
+          "id": "basics-windowvirtualizer--default",
+          "name": "Default",
+          "snippet": "import { Component } from '@angular/core';\nimport { WindowVirtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [WindowVirtualizer],\n  template: `<story-window-virtualizer></story-window-virtualizer>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { WindowVirtualizer } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [WindowVirtualizer],\n  template: `<story-window-virtualizer></story-window-virtualizer>`,\n})\nexport class DemoComponent {}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

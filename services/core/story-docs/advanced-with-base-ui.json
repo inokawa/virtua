@@ -1,0 +1,21 @@
+{
+  "components": {
+    "advanced-with-base-ui": {
+      "id": "advanced-with-base-ui",
+      "name": "Virtualizer",
+      "path": "./stories/react/advanced/With base-ui.stories.tsx",
+      "import": "import { ScrollArea } from '@base-ui/react/scroll-area';\nimport { Virtualizer } from 'virtua';",
+      "stories": {
+        "advanced-with-base-ui--default": {
+          "id": "advanced-with-base-ui--default",
+          "name": "With base-ui",
+          "snippet": "const Default = () => {\n  const ref = useRef<HTMLDivElement>(null);\n  return (\n    <ScrollArea.Root className={styles.root}>\n      <ScrollArea.Viewport ref={ref} className={styles.viewport}>\n        <Virtualizer scrollRef={ref}>\n          {TAGS.map((tag) => (\n            <div className={styles.item} key={tag.id}>\n              {tag.label}\n            </div>\n          ))}\n        </Virtualizer>\n      </ScrollArea.Viewport>\n      <ScrollArea.Scrollbar\n        className={styles.scrollbar}\n        orientation=\"vertical\"\n      >\n        <ScrollArea.Thumb className={styles.thumb} />\n      </ScrollArea.Scrollbar>\n      <ScrollArea.Scrollbar\n        className={styles.scrollbar}\n        orientation=\"horizontal\"\n      >\n        <ScrollArea.Thumb className={styles.thumb} />\n      </ScrollArea.Scrollbar>\n      <ScrollArea.Corner />\n    </ScrollArea.Root>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const ref = useRef<HTMLDivElement>(null);\n  return (\n    <ScrollArea.Root className={styles.root}>\n      <ScrollArea.Viewport ref={ref} className={styles.viewport}>\n        <Virtualizer scrollRef={ref}>\n          {TAGS.map((tag) => (\n            <div className={styles.item} key={tag.id}>\n              {tag.label}\n            </div>\n          ))}\n        </Virtualizer>\n      </ScrollArea.Viewport>\n      <ScrollArea.Scrollbar\n        className={styles.scrollbar}\n        orientation=\"vertical\"\n      >\n        <ScrollArea.Thumb className={styles.thumb} />\n      </ScrollArea.Scrollbar>\n      <ScrollArea.Scrollbar\n        className={styles.scrollbar}\n        orientation=\"horizontal\"\n      >\n        <ScrollArea.Thumb className={styles.thumb} />\n      </ScrollArea.Scrollbar>\n      <ScrollArea.Corner />\n    </ScrollArea.Root>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

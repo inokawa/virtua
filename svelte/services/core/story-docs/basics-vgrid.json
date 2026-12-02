@@ -1,0 +1,84 @@
+{
+  "components": {
+    "basics-vgrid": {
+      "id": "basics-vgrid",
+      "name": "VGrid",
+      "path": "./stories/svelte/basics/VGrid.stories.ts",
+      "stories": {
+        "basics-vgrid--default": {
+          "id": "basics-vgrid--default",
+          "name": "Default",
+          "snippet": "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-vgrid--pinned": {
+          "id": "basics-vgrid--pinned",
+          "name": "Pinned",
+          "snippet": "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-vgrid--columns": {
+          "id": "basics-vgrid--columns",
+          "name": "Columns",
+          "snippet": "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-vgrid--scroll-to": {
+          "id": "basics-vgrid--scroll-to",
+          "name": "Scroll To",
+          "snippet": "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VGrid } from '../../../src/svelte';\n</script>\n\n<VGrid",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

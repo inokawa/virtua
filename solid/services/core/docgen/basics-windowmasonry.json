@@ -1,0 +1,304 @@
+{
+  "components": {
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "path": "./stories/solid/basics/WindowMasonry.stories.tsx",
+      "jsDocTags": {},
+      "renderer": "solid",
+      "description": "{@link VMasonry } controlled by the window scrolling. See {@link WindowMasonryProps} and {@link WindowMasonryHandle}.",
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Get reference to {@link WindowMasonryHandle}.",
+          "type": {
+            "required": false,
+            "raw": "WindowMasonryHandle",
+            "name": "other",
+            "value": "WindowMasonryHandle"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowMasonryHandle"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "The data items rendered by this component.",
+          "type": {
+            "required": true,
+            "raw": "readonly T[]",
+            "name": "array"
+          },
+          "table": {
+            "type": {
+              "summary": "readonly T[]"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The elements renderer function.",
+          "type": {
+            "required": true,
+            "raw": "(data: T, index: Accessor<number>) => Element",
+            "name": "function",
+            "value": "(data: T, index: Accessor<number>) => Element"
+          },
+          "table": {
+            "type": {
+              "summary": "(data: T, index: Accessor<number>) => Element"
+            }
+          }
+        },
+        "lanes": {
+          "name": "lanes",
+          "description": "The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1.",
+          "type": {
+            "required": true,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "The gap between the items and the lanes in pixels, which is not included in the sizes.",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "itemSize": {
+          "name": "itemSize",
+          "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "bufferSize": {
+          "name": "bufferSize",
+          "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "cache": {
+          "name": "cache",
+          "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowMasonryHandle.cache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+          "type": {
+            "required": false,
+            "raw": "{ 0: number[]; 1: number | undefined; __@iterator@342: () => ArrayIterator<number | number[] | undefined>; __@unscopables@344: { [x: number]: boolean | undefined; length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; pop?: boolean | undefined; push?: boolean | undefined; ... 35 more ...; readonly [Symbol.unscopables]?: boolean | undefined; }; at: (index: number) => number | number[] | undefined; concat: { (...items: ConcatArray<number | number[] | undefined>[]): (number | number[] | undefined)[]; (...items: (number | number[] | ConcatArray<number | number[] | undefined> | undefined)[]): (number | ... 1 more ... | undefined)[]; }; copyWithin: (target: number, start: number, end?: number | undefined) => CacheSnapshot; entries: () => ArrayIterator<[number, number | number[] | undefined]>; every: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unkno...; fill: (value: number | number[] | undefined, start?: number | undefined, end?: number | undefined) => CacheSnapshot; filter: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unknown, this...; find: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, obj: (number | ... 1 more ... | undefined)[]) => u...; findIndex: (predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; findLast: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) ...; findLastIndex: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; flatMap: <U, This = undefined>(callback: (this: This, value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U | readonly U[], thisArg?: This | undefined) => U[]; forEach: (callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => void, thisArg?: any) => void; includes: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => boolean; indexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; join: (separator?: string | undefined) => string; keys: () => ArrayIterator<number>; lastIndexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; length: 1 | 2; map: <U>(callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U, thisArg?: any) => U[]; pop: () => number | number[] | undefined; push: (...items: (number | number[] | undefined)[]) => number; reduce: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reduceRight: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reverse: () => (number | number[] | undefined)[]; shift: () => number | number[] | undefined; slice: (start?: number | undefined, end?: number | undefined) => (number | number[] | undefined)[]; some: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => boolean; sort: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => CacheSnapshot; splice: { (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; }; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; toReversed: () => (number | number[] | undefined)[]; toSorted: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => (number | number[] | undefined)[]; toSpliced: { (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; }; toString: () => string; unshift: (...items: (number | number[] | undefined)[]) => number; values: () => ArrayIterator<number | number[] | undefined>; with: (index: number, value: number | number[] | undefined) => (number | number[] | undefined)[]; }",
+            "name": "other",
+            "value": "{ 0: number[]; 1: number | undefined; __@iterator@342: () => ArrayIterator<number | number[] | undefined>; __@unscopables@344: { [x: number]: boolean | undefined; length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; pop?: boolean | undefined; push?: boolean | undefined; ... 35 more ...; readonly [Symbol.unscopables]?: boolean | undefined; }; at: (index: number) => number | number[] | undefined; concat: { (...items: ConcatArray<number | number[] | undefined>[]): (number | number[] | undefined)[]; (...items: (number | number[] | ConcatArray<number | number[] | undefined> | undefined)[]): (number | ... 1 more ... | undefined)[]; }; copyWithin: (target: number, start: number, end?: number | undefined) => CacheSnapshot; entries: () => ArrayIterator<[number, number | number[] | undefined]>; every: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unkno...; fill: (value: number | number[] | undefined, start?: number | undefined, end?: number | undefined) => CacheSnapshot; filter: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unknown, this...; find: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, obj: (number | ... 1 more ... | undefined)[]) => u...; findIndex: (predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; findLast: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) ...; findLastIndex: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; flatMap: <U, This = undefined>(callback: (this: This, value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U | readonly U[], thisArg?: This | undefined) => U[]; forEach: (callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => void, thisArg?: any) => void; includes: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => boolean; indexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; join: (separator?: string | undefined) => string; keys: () => ArrayIterator<number>; lastIndexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; length: 1 | 2; map: <U>(callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U, thisArg?: any) => U[]; pop: () => number | number[] | undefined; push: (...items: (number | number[] | undefined)[]) => number; reduce: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reduceRight: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reverse: () => (number | number[] | undefined)[]; shift: () => number | number[] | undefined; slice: (start?: number | undefined, end?: number | undefined) => (number | number[] | undefined)[]; some: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => boolean; sort: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => CacheSnapshot; splice: { (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; }; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; toReversed: () => (number | number[] | undefined)[]; toSorted: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => (number | number[] | undefined)[]; toSpliced: { (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; }; toString: () => string; unshift: (...items: (number | number[] | undefined)[]) => number; values: () => ArrayIterator<number | number[] | undefined>; with: (index: number, value: number | number[] | undefined) => (number | number[] | undefined)[]; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ 0: number[]; 1: number | undefined; __@iterator@342: () => ArrayIterator<number | number[] | undefined>; __@unscopables@344: { [x: number]: boolean | undefined; length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; pop?: boolean | undefined; push?: boolean | undefined; ... 35 more ...; readonly [Symbol.unscopables]?: boolean | undefined; }; at: (index: number) => number | number[] | undefined; concat: { (...items: ConcatArray<number | number[] | undefined>[]): (number | number[] | undefined)[]; (...items: (number | number[] | ConcatArray<number | number[] | undefined> | undefined)[]): (number | ... 1 more ... | undefined)[]; }; copyWithin: (target: number, start: number, end?: number | undefined) => CacheSnapshot; entries: () => ArrayIterator<[number, number | number[] | undefined]>; every: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unkno...; fill: (value: number | number[] | undefined, start?: number | undefined, end?: number | undefined) => CacheSnapshot; filter: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unknown, this...; find: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, obj: (number | ... 1 more ... | undefined)[]) => u...; findIndex: (predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; findLast: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) ...; findLastIndex: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; flatMap: <U, This = undefined>(callback: (this: This, value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U | readonly U[], thisArg?: This | undefined) => U[]; forEach: (callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => void, thisArg?: any) => void; includes: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => boolean; indexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; join: (separator?: string | undefined) => string; keys: () => ArrayIterator<number>; lastIndexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; length: 1 | 2; map: <U>(callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U, thisArg?: any) => U[]; pop: () => number | number[] | undefined; push: (...items: (number | number[] | undefined)[]) => number; reduce: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reduceRight: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reverse: () => (number | number[] | undefined)[]; shift: () => number | number[] | undefined; slice: (start?: number | undefined, end?: number | undefined) => (number | number[] | undefined)[]; some: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => boolean; sort: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => CacheSnapshot; splice: { (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; }; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; toReversed: () => (number | number[] | undefined)[]; toSorted: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => (number | number[] | undefined)[]; toSpliced: { (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; }; toString: () => string; unshift: (...items: (number | number[] | undefined)[]) => number; values: () => ArrayIterator<number | number[] | undefined>; with: (index: number, value: number | number[] | undefined) => (number | number[] | undefined)[]; }"
+            }
+          }
+        },
+        "ssrCount": {
+          "name": "ssrCount",
+          "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onScroll": {
+          "name": "onScroll",
+          "description": "Callback invoked whenever scroll offset changes.",
+          "type": {
+            "required": false,
+            "raw": "() => void",
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onScrollEnd": {
+          "name": "onScrollEnd",
+          "description": "Callback invoked when scrolling stops.",
+          "type": {
+            "required": false,
+            "raw": "() => void",
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onResize": {
+          "name": "onResize",
+          "description": "Callback invoked when the size of the viewport or the items changes.",
+          "type": {
+            "required": false,
+            "raw": "() => void",
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      },
+      "reactComponentMeta": {
+        "displayName": "WindowMasonry",
+        "exportName": "WindowMasonry",
+        "filePath": "src/solid/WindowMasonry.tsx",
+        "description": "{@link VMasonry } controlled by the window scrolling. See {@link WindowMasonryProps} and {@link WindowMasonryHandle}.",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "description": "Get reference to {@link WindowMasonryHandle}.",
+            "required": false,
+            "type": {
+              "name": "WindowMasonryHandle",
+              "raw": "WindowMasonryHandle"
+            }
+          },
+          "data": {
+            "name": "data",
+            "description": "The data items rendered by this component.",
+            "required": true,
+            "type": {
+              "name": "array",
+              "raw": "readonly T[]"
+            }
+          },
+          "children": {
+            "name": "children",
+            "description": "The elements renderer function.",
+            "required": true,
+            "type": {
+              "name": "(data: T, index: Accessor<number>) => Element",
+              "raw": "(data: T, index: Accessor<number>) => Element"
+            }
+          },
+          "lanes": {
+            "name": "lanes",
+            "description": "The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1.",
+            "required": true,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "gap": {
+            "name": "gap",
+            "description": "The gap between the items and the lanes in pixels, which is not included in the sizes.",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "itemSize": {
+            "name": "itemSize",
+            "description": "Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.\n\n- If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.\n- If set, you can opt out estimation and use the value as initial item size.",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "bufferSize": {
+            "name": "bufferSize",
+            "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "cache": {
+            "name": "cache",
+            "description": "You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowMasonryHandle.cache}.\n\n**The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**",
+            "required": false,
+            "type": {
+              "name": "{ 0: number[]; 1: number | undefined; __@iterator@342: () => ArrayIterator<number | number[] | undefined>; __@unscopables@344: { [x: number]: boolean | undefined; length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; pop?: boolean | undefined; push?: boolean | undefined; ... 35 more ...; readonly [Symbol.unscopables]?: boolean | undefined; }; at: (index: number) => number | number[] | undefined; concat: { (...items: ConcatArray<number | number[] | undefined>[]): (number | number[] | undefined)[]; (...items: (number | number[] | ConcatArray<number | number[] | undefined> | undefined)[]): (number | ... 1 more ... | undefined)[]; }; copyWithin: (target: number, start: number, end?: number | undefined) => CacheSnapshot; entries: () => ArrayIterator<[number, number | number[] | undefined]>; every: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unkno...; fill: (value: number | number[] | undefined, start?: number | undefined, end?: number | undefined) => CacheSnapshot; filter: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unknown, this...; find: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, obj: (number | ... 1 more ... | undefined)[]) => u...; findIndex: (predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; findLast: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) ...; findLastIndex: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; flatMap: <U, This = undefined>(callback: (this: This, value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U | readonly U[], thisArg?: This | undefined) => U[]; forEach: (callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => void, thisArg?: any) => void; includes: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => boolean; indexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; join: (separator?: string | undefined) => string; keys: () => ArrayIterator<number>; lastIndexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; length: 1 | 2; map: <U>(callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U, thisArg?: any) => U[]; pop: () => number | number[] | undefined; push: (...items: (number | number[] | undefined)[]) => number; reduce: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reduceRight: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reverse: () => (number | number[] | undefined)[]; shift: () => number | number[] | undefined; slice: (start?: number | undefined, end?: number | undefined) => (number | number[] | undefined)[]; some: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => boolean; sort: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => CacheSnapshot; splice: { (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; }; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; toReversed: () => (number | number[] | undefined)[]; toSorted: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => (number | number[] | undefined)[]; toSpliced: { (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; }; toString: () => string; unshift: (...items: (number | number[] | undefined)[]) => number; values: () => ArrayIterator<number | number[] | undefined>; with: (index: number, value: number | number[] | undefined) => (number | number[] | undefined)[]; }",
+              "raw": "{ 0: number[]; 1: number | undefined; __@iterator@342: () => ArrayIterator<number | number[] | undefined>; __@unscopables@344: { [x: number]: boolean | undefined; length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; pop?: boolean | undefined; push?: boolean | undefined; ... 35 more ...; readonly [Symbol.unscopables]?: boolean | undefined; }; at: (index: number) => number | number[] | undefined; concat: { (...items: ConcatArray<number | number[] | undefined>[]): (number | number[] | undefined)[]; (...items: (number | number[] | ConcatArray<number | number[] | undefined> | undefined)[]): (number | ... 1 more ... | undefined)[]; }; copyWithin: (target: number, start: number, end?: number | undefined) => CacheSnapshot; entries: () => ArrayIterator<[number, number | number[] | undefined]>; every: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): this is S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unkno...; fill: (value: number | number[] | undefined, start?: number | undefined, end?: number | undefined) => CacheSnapshot; filter: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S[]; (predicate: (value: number | number[] | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) => unknown, this...; find: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, obj: (number | ... 1 more ... | undefined)[]) => u...; findIndex: (predicate: (value: number | number[] | undefined, index: number, obj: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; findLast: { <S extends number | number[] | undefined>(predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => value is S, thisArg?: any): S | undefined; (predicate: (value: number | ... 1 more ... | undefined, index: number, array: (number | ... 1 more ... | undefined)[]) ...; findLastIndex: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => number; flat: <A, D extends number = 1>(this: A, depth?: D | undefined) => FlatArray<A, D>[]; flatMap: <U, This = undefined>(callback: (this: This, value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U | readonly U[], thisArg?: This | undefined) => U[]; forEach: (callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => void, thisArg?: any) => void; includes: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => boolean; indexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; join: (separator?: string | undefined) => string; keys: () => ArrayIterator<number>; lastIndexOf: (searchElement: number | number[] | undefined, fromIndex?: number | undefined) => number; length: 1 | 2; map: <U>(callbackfn: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => U, thisArg?: any) => U[]; pop: () => number | number[] | undefined; push: (...items: (number | number[] | undefined)[]) => number; reduce: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reduceRight: { (callbackfn: (previousValue: number | number[] | undefined, currentValue: number | number[] | undefined, currentIndex: number, array: (number | number[] | undefined)[]) => number | number[] | undefined): number | ... 1 more ... | undefined; (callbackfn: (previousValue: number | ... 1 more ... | undefined, currentV...; reverse: () => (number | number[] | undefined)[]; shift: () => number | number[] | undefined; slice: (start?: number | undefined, end?: number | undefined) => (number | number[] | undefined)[]; some: (predicate: (value: number | number[] | undefined, index: number, array: (number | number[] | undefined)[]) => unknown, thisArg?: any) => boolean; sort: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => CacheSnapshot; splice: { (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; }; toLocaleString: { (): string; (locales: string | string[], options?: (NumberFormatOptions & DateTimeFormatOptions) | undefined): string; }; toReversed: () => (number | number[] | undefined)[]; toSorted: (compareFn?: ((a: number | number[] | undefined, b: number | number[] | undefined) => number) | undefined) => (number | number[] | undefined)[]; toSpliced: { (start: number, deleteCount: number, ...items: (number | number[] | undefined)[]): (number | number[] | undefined)[]; (start: number, deleteCount?: number | undefined): (number | number[] | undefined)[]; }; toString: () => string; unshift: (...items: (number | number[] | undefined)[]) => number; values: () => ArrayIterator<number | number[] | undefined>; with: (index: number, value: number | number[] | undefined) => (number | number[] | undefined)[]; }"
+            }
+          },
+          "ssrCount": {
+            "name": "ssrCount",
+            "description": "A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "onScroll": {
+            "name": "onScroll",
+            "description": "Callback invoked whenever scroll offset changes.",
+            "required": false,
+            "type": {
+              "name": "() => void",
+              "raw": "() => void"
+            }
+          },
+          "onScrollEnd": {
+            "name": "onScrollEnd",
+            "description": "Callback invoked when scrolling stops.",
+            "required": false,
+            "type": {
+              "name": "() => void",
+              "raw": "() => void"
+            }
+          },
+          "onResize": {
+            "name": "onResize",
+            "description": "Callback invoked when the size of the viewport or the items changes.",
+            "required": false,
+            "type": {
+              "name": "() => void",
+              "raw": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

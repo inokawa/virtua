@@ -1,0 +1,66 @@
+{
+  "components": {
+    "basics-vlist": {
+      "id": "basics-vlist",
+      "name": "VList",
+      "path": "./stories/svelte/basics/VList.stories.ts",
+      "stories": {
+        "basics-vlist--default": {
+          "id": "basics-vlist--default",
+          "name": "Default",
+          "snippet": "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-vlist--horizontal": {
+          "id": "basics-vlist--horizontal",
+          "name": "Horizontal",
+          "snippet": "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-vlist--controls": {
+          "id": "basics-vlist--controls",
+          "name": "Controls",
+          "snippet": "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VList } from '../../../src/svelte';\n</script>\n\n<VList",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

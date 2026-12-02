@@ -1,0 +1,36 @@
+{
+  "components": {
+    "basics-vmasonry": {
+      "id": "basics-vmasonry",
+      "name": "VMasonry",
+      "path": "./stories/vue/basics/VMasonry.stories.ts",
+      "stories": {
+        "basics-vmasonry--default": {
+          "id": "basics-vmasonry--default",
+          "name": "Default",
+          "snippet": "<script lang=\"ts\" setup>\nimport DefaultComponent from './VMasonryDefault.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport DefaultComponent from './VMasonryDefault.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        },
+        "basics-vmasonry--responsive": {
+          "id": "basics-vmasonry--responsive",
+          "name": "Responsive",
+          "snippet": "<script lang=\"ts\" setup>\nimport ResponsiveComponent from './VMasonryResponsive.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ResponsiveComponent from './VMasonryResponsive.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        },
+        "basics-vmasonry--scroll-to": {
+          "id": "basics-vmasonry--scroll-to",
+          "name": "Scroll To",
+          "snippet": "<script lang=\"ts\" setup>\nimport ScrollToComponent from './VMasonryScrollTo.vue';\n</script>\n\n<template>\n  <Component />\n</template>",
+          "template": [
+            "<script lang=\"ts\" setup>\nimport ScrollToComponent from './VMasonryScrollTo.vue';\n</script>\n\n<template>\n  <Component />\n</template>"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

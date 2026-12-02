@@ -1,0 +1,97 @@
+{
+  "v": 1,
+  "components": {
+    "basics-vlist": {
+      "id": "basics-vlist",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-vlist.json#/components/basics-vlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-vlist.json#/components/basics-vlist"
+      }
+    },
+    "basics-virtualizer": {
+      "id": "basics-virtualizer",
+      "name": "Virtualizer",
+      "description": "Customizable list virtualizer for advanced usage. See {@link VirtualizerProps} and {@link VirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-virtualizer.json#/components/basics-virtualizer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-virtualizer.json#/components/basics-virtualizer"
+      }
+    },
+    "basics-windowvirtualizer": {
+      "id": "basics-windowvirtualizer",
+      "name": "WindowVirtualizer",
+      "description": "{@link Virtualizer} controlled by the window scrolling. See {@link WindowVirtualizerProps} and {@link WindowVirtualizerHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-windowvirtualizer.json#/components/basics-windowvirtualizer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-windowvirtualizer.json#/components/basics-windowvirtualizer"
+      }
+    },
+    "basics-vgrid": {
+      "id": "basics-vgrid",
+      "name": "VGrid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-vgrid.json#/components/basics-vgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-vgrid.json#/components/basics-vgrid"
+      }
+    },
+    "basics-vmasonry": {
+      "id": "basics-vmasonry",
+      "name": "VMasonry",
+      "description": "Virtualized masonry component. See {@link VMasonryProps} and {@link VMasonryHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-vmasonry.json#/components/basics-vmasonry"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-vmasonry.json#/components/basics-vmasonry"
+      }
+    },
+    "basics-windowmasonry": {
+      "id": "basics-windowmasonry",
+      "name": "WindowMasonry",
+      "description": "{@link VMasonry} controlled by the window scrolling. See {@link WindowMasonryProps} and {@link WindowMasonryHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/basics-windowmasonry.json#/components/basics-windowmasonry"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/basics-windowmasonry.json#/components/basics-windowmasonry"
+      }
+    },
+    "advanced-chat": {
+      "id": "advanced-chat",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-chat.json#/components/advanced-chat"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-chat.json#/components/advanced-chat"
+      }
+    },
+    "advanced-stickygroup": {
+      "id": "advanced-stickygroup",
+      "name": "VList",
+      "description": "Virtualized list component. See {@link VListProps} and {@link VListHandle}.",
+      "docgen": {
+        "$ref": "../services/core/docgen/advanced-stickygroup.json#/components/advanced-stickygroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/advanced-stickygroup.json#/components/advanced-stickygroup"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "vue-component-meta",
+    "durationMs": 0
+  }
+}

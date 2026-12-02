@@ -1,0 +1,584 @@
+{
+  "components": {
+    "basics-vgrid": {
+      "id": "basics-vgrid",
+      "name": "VGrid",
+      "path": "./stories/solid/basics/VGrid.stories.tsx",
+      "jsDocTags": {},
+      "renderer": "solid",
+      "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+      "argTypes": {
+        "ref": {
+          "name": "ref",
+          "description": "Get reference to {@link VGridHandle}.",
+          "type": {
+            "required": false,
+            "raw": "VGridHandle",
+            "name": "other",
+            "value": "VGridHandle"
+          },
+          "table": {
+            "type": {
+              "summary": "VGridHandle"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "A function to create cell elements rendered by this component.",
+          "type": {
+            "required": true,
+            "raw": "(row: R, col: C, cell: Readonly<GridCell>) => Element",
+            "name": "function",
+            "value": "(row: R, col: C, cell: Readonly<GridCell>) => Element"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: R, col: C, cell: Readonly<GridCell>) => Element"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "The rows of the grid. See {@link GridAxis} for the accepted values.",
+          "type": {
+            "required": true,
+            "raw": "GridAxis<R>",
+            "name": "other",
+            "value": "GridAxis<R>"
+          },
+          "table": {
+            "type": {
+              "summary": "GridAxis<R>"
+            }
+          }
+        },
+        "cols": {
+          "name": "cols",
+          "description": "The columns of the grid. See {@link GridAxis} for the accepted values.",
+          "type": {
+            "required": true,
+            "raw": "GridAxis<C>",
+            "name": "other",
+            "value": "GridAxis<C>"
+          },
+          "table": {
+            "type": {
+              "summary": "GridAxis<C>"
+            }
+          }
+        },
+        "rowHeight": {
+          "name": "rowHeight",
+          "description": "The heights of the rows. See {@link GridSize} for the accepted values.",
+          "type": {
+            "required": true,
+            "raw": "string | number",
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            }
+          }
+        },
+        "colWidth": {
+          "name": "colWidth",
+          "description": "The widths of the columns. See {@link GridSize} for the accepted values.",
+          "type": {
+            "required": true,
+            "raw": "string | number",
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            }
+          }
+        },
+        "headerRows": {
+          "name": "headerRows",
+          "description": "The number of the leading rows pinned to the start, which are the column headers (`role=\"columnheader\"`).\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "sectionRows": {
+          "name": "sectionRows",
+          "description": "Indexes of the rows which start sections. A section lasts until the next section row or the footer rows, and its first row sticks below the header rows while the section is scrolled through.\n\n**The section rows are rendered over the other cells while they stick, so give them an opaque background.**",
+          "type": {
+            "required": false,
+            "raw": "readonly number[]",
+            "name": "array"
+          },
+          "table": {
+            "type": {
+              "summary": "readonly number[]"
+            }
+          }
+        },
+        "footerRows": {
+          "name": "footerRows",
+          "description": "The number of the trailing rows pinned to the end.\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "headerCols": {
+          "name": "headerCols",
+          "description": "The number of the leading columns pinned to the start, the last of which is the row header (`role=\"rowheader\"`).\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "footerCols": {
+          "name": "footerCols",
+          "description": "The number of the trailing columns pinned to the end.\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "spans": {
+          "name": "spans",
+          "description": "Cells merged over multiple rows and/or columns. See {@link GridSpan} for the accepted values.\n\nThe cell at the origin is stretched over the merged area, and the other cells in it are not rendered. Spans must not overlap each other or cross the boundaries of the pinned rows/columns or the sections. A spanning cell is not measured for `\"auto\"` sizes on the axes it spans, and doesn't enlarge those tracks.",
+          "type": {
+            "required": false,
+            "raw": "readonly GridSpan[]",
+            "name": "array"
+          },
+          "table": {
+            "type": {
+              "summary": "readonly GridSpan[]"
+            }
+          }
+        },
+        "keepMounted": {
+          "name": "keepMounted",
+          "description": "List of cells that should be always mounted, even when off screen.",
+          "type": {
+            "required": false,
+            "raw": "readonly GridCell[]",
+            "name": "array"
+          },
+          "table": {
+            "type": {
+              "summary": "readonly GridCell[]"
+            }
+          }
+        },
+        "bufferSize": {
+          "name": "bufferSize",
+          "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank cells in fast scrolling.",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "ssrRowCount": {
+          "name": "ssrRowCount",
+          "description": "A prop for SSR. If set, the specified amount of rows will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**Set `ssrColCount` too, as a cell is mounted only when both its row and its column are.**",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "ssrColCount": {
+          "name": "ssrColCount",
+          "description": "A prop for SSR. If set, the specified amount of columns will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**Set `ssrRowCount` too, as a cell is mounted only when both its row and its column are.**",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "The gap between the rows and the columns in pixels, which is not included in the sizes. Must not be changed after mount.",
+          "type": {
+            "required": false,
+            "raw": "number",
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "ariaSort": {
+          "name": "ariaSort",
+          "description": "The header cell of the sorted column or row, and the sort order (`aria-sort`).",
+          "type": {
+            "required": false,
+            "raw": "{ colIndex: number; order: \"ascending\" | \"descending\" | \"other\"; rowIndex: number; }",
+            "name": "other",
+            "value": "{ colIndex: number; order: \"ascending\" | \"descending\" | \"other\"; rowIndex: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ colIndex: number; order: \"ascending\" | \"descending\" | \"other\"; rowIndex: number; }"
+            }
+          }
+        },
+        "onVerticalScroll": {
+          "name": "onVerticalScroll",
+          "description": "Callback invoked whenever the vertical scroll offset changes.",
+          "type": {
+            "required": false,
+            "raw": "(offset: number) => void",
+            "name": "function",
+            "value": "(offset: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(offset: number) => void"
+            }
+          }
+        },
+        "onHorizontalScroll": {
+          "name": "onHorizontalScroll",
+          "description": "Callback invoked whenever the horizontal scroll offset changes.",
+          "type": {
+            "required": false,
+            "raw": "(offset: number) => void",
+            "name": "function",
+            "value": "(offset: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(offset: number) => void"
+            }
+          }
+        },
+        "onScrollEnd": {
+          "name": "onScrollEnd",
+          "description": "Callback invoked when scrolling stops.",
+          "type": {
+            "required": false,
+            "raw": "() => void",
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onResize": {
+          "name": "onResize",
+          "description": "Callback invoked when the size of the viewport or the items changes.",
+          "type": {
+            "required": false,
+            "raw": "() => void",
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "CSSProperties",
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        },
+        "class": {
+          "name": "class",
+          "description": "Class names to apply. Accepts a string, an object whose keys are class\nnames and values are booleans (`{ active: isActive() }` — truthy keys\nare added), or an array merging strings/objects/nested arrays\n(`[\"card\", props.class, { active: isActive() }]`).\n\nFor conditional classes, prefer the array+object form. Don't build\nclass strings manually with concatenation, template literals, or\n`.filter(Boolean).join(\" \")` — that's the React/`classnames` reflex\nand the array+object form replaces it. The array+object form composes\nwith reactive values directly; manually-built strings re-run the whole\nconcatenation on every change instead of toggling the affected classes.",
+          "type": {
+            "required": false,
+            "raw": "string | number | boolean | Record<string, boolean | undefined> | ClassValue[] | null | undefined",
+            "name": "other",
+            "value": "string | number | boolean | Record<string, boolean | undefined> | ClassValue[] | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | boolean | Record<string, boolean | undefined> | ClassValue[] | null | undefined"
+            }
+          }
+        }
+      },
+      "reactComponentMeta": {
+        "displayName": "VGrid",
+        "exportName": "VGrid",
+        "filePath": "src/solid/VGrid.tsx",
+        "description": "Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.",
+        "props": {
+          "ref": {
+            "name": "ref",
+            "description": "Get reference to {@link VGridHandle}.",
+            "required": false,
+            "type": {
+              "name": "VGridHandle",
+              "raw": "VGridHandle"
+            }
+          },
+          "children": {
+            "name": "children",
+            "description": "A function to create cell elements rendered by this component.",
+            "required": true,
+            "type": {
+              "name": "(row: R, col: C, cell: Readonly<GridCell>) => Element",
+              "raw": "(row: R, col: C, cell: Readonly<GridCell>) => Element"
+            }
+          },
+          "rows": {
+            "name": "rows",
+            "description": "The rows of the grid. See {@link GridAxis} for the accepted values.",
+            "required": true,
+            "type": {
+              "name": "GridAxis<R>",
+              "raw": "GridAxis<R>"
+            }
+          },
+          "cols": {
+            "name": "cols",
+            "description": "The columns of the grid. See {@link GridAxis} for the accepted values.",
+            "required": true,
+            "type": {
+              "name": "GridAxis<C>",
+              "raw": "GridAxis<C>"
+            }
+          },
+          "rowHeight": {
+            "name": "rowHeight",
+            "description": "The heights of the rows. See {@link GridSize} for the accepted values.",
+            "required": true,
+            "type": {
+              "name": "string",
+              "raw": "string | number"
+            }
+          },
+          "colWidth": {
+            "name": "colWidth",
+            "description": "The widths of the columns. See {@link GridSize} for the accepted values.",
+            "required": true,
+            "type": {
+              "name": "string",
+              "raw": "string | number"
+            }
+          },
+          "headerRows": {
+            "name": "headerRows",
+            "description": "The number of the leading rows pinned to the start, which are the column headers (`role=\"columnheader\"`).\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "sectionRows": {
+            "name": "sectionRows",
+            "description": "Indexes of the rows which start sections. A section lasts until the next section row or the footer rows, and its first row sticks below the header rows while the section is scrolled through.\n\n**The section rows are rendered over the other cells while they stick, so give them an opaque background.**",
+            "required": false,
+            "type": {
+              "name": "array",
+              "raw": "readonly number[]"
+            }
+          },
+          "footerRows": {
+            "name": "footerRows",
+            "description": "The number of the trailing rows pinned to the end.\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "headerCols": {
+            "name": "headerCols",
+            "description": "The number of the leading columns pinned to the start, the last of which is the row header (`role=\"rowheader\"`).\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "footerCols": {
+            "name": "footerCols",
+            "description": "The number of the trailing columns pinned to the end.\n\n**The pinned cells are rendered over the other cells, so give them an opaque background.**",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "spans": {
+            "name": "spans",
+            "description": "Cells merged over multiple rows and/or columns. See {@link GridSpan} for the accepted values.\n\nThe cell at the origin is stretched over the merged area, and the other cells in it are not rendered. Spans must not overlap each other or cross the boundaries of the pinned rows/columns or the sections. A spanning cell is not measured for `\"auto\"` sizes on the axes it spans, and doesn't enlarge those tracks.",
+            "required": false,
+            "type": {
+              "name": "array",
+              "raw": "readonly GridSpan[]"
+            }
+          },
+          "keepMounted": {
+            "name": "keepMounted",
+            "description": "List of cells that should be always mounted, even when off screen.",
+            "required": false,
+            "type": {
+              "name": "array",
+              "raw": "readonly GridCell[]"
+            }
+          },
+          "bufferSize": {
+            "name": "bufferSize",
+            "description": "Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank cells in fast scrolling.",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "ssrRowCount": {
+            "name": "ssrRowCount",
+            "description": "A prop for SSR. If set, the specified amount of rows will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**Set `ssrColCount` too, as a cell is mounted only when both its row and its column are.**",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "ssrColCount": {
+            "name": "ssrColCount",
+            "description": "A prop for SSR. If set, the specified amount of columns will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.\n\n**Set `ssrRowCount` too, as a cell is mounted only when both its row and its column are.**",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "gap": {
+            "name": "gap",
+            "description": "The gap between the rows and the columns in pixels, which is not included in the sizes. Must not be changed after mount.",
+            "required": false,
+            "type": {
+              "name": "number",
+              "raw": "number"
+            }
+          },
+          "ariaSort": {
+            "name": "ariaSort",
+            "description": "The header cell of the sorted column or row, and the sort order (`aria-sort`).",
+            "required": false,
+            "type": {
+              "name": "{ colIndex: number; order: \"ascending\" | \"descending\" | \"other\"; rowIndex: number; }",
+              "raw": "{ colIndex: number; order: \"ascending\" | \"descending\" | \"other\"; rowIndex: number; }"
+            }
+          },
+          "onVerticalScroll": {
+            "name": "onVerticalScroll",
+            "description": "Callback invoked whenever the vertical scroll offset changes.",
+            "required": false,
+            "type": {
+              "name": "(offset: number) => void",
+              "raw": "(offset: number) => void"
+            }
+          },
+          "onHorizontalScroll": {
+            "name": "onHorizontalScroll",
+            "description": "Callback invoked whenever the horizontal scroll offset changes.",
+            "required": false,
+            "type": {
+              "name": "(offset: number) => void",
+              "raw": "(offset: number) => void"
+            }
+          },
+          "onScrollEnd": {
+            "name": "onScrollEnd",
+            "description": "Callback invoked when scrolling stops.",
+            "required": false,
+            "type": {
+              "name": "() => void",
+              "raw": "() => void"
+            }
+          },
+          "onResize": {
+            "name": "onResize",
+            "description": "Callback invoked when the size of the viewport or the items changes.",
+            "required": false,
+            "type": {
+              "name": "() => void",
+              "raw": "() => void"
+            }
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties",
+              "raw": "CSSProperties"
+            }
+          },
+          "class": {
+            "name": "class",
+            "description": "Class names to apply. Accepts a string, an object whose keys are class\nnames and values are booleans (`{ active: isActive() }` — truthy keys\nare added), or an array merging strings/objects/nested arrays\n(`[\"card\", props.class, { active: isActive() }]`).\n\nFor conditional classes, prefer the array+object form. Don't build\nclass strings manually with concatenation, template literals, or\n`.filter(Boolean).join(\" \")` — that's the React/`classnames` reflex\nand the array+object form replaces it. The array+object form composes\nwith reactive values directly; manually-built strings re-run the whole\nconcatenation on every change instead of toggling the affected classes.",
+            "required": false,
+            "type": {
+              "name": "string | number | boolean | Record<string, boolean | undefined> | ClassValue[] | null | undefined",
+              "raw": "string | number | boolean | Record<string, boolean | undefined> | ClassValue[] | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

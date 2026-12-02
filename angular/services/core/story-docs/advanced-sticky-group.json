@@ -1,0 +1,20 @@
+{
+  "components": {
+    "advanced-sticky-group": {
+      "id": "advanced-sticky-group",
+      "name": "VList",
+      "path": "./stories/angular/advanced/Sticky Group.stories.ts",
+      "stories": {
+        "advanced-sticky-group--sticky-group": {
+          "id": "advanced-sticky-group--sticky-group",
+          "name": "Sticky Group",
+          "snippet": "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-sticky-group></story-sticky-group>`,\n})\nexport class DemoComponent {}",
+          "template": [
+            "import { Component } from '@angular/core';\nimport { VList } from '../../../src/angular';\n\n@Component({\n  selector: 'app-demo',\n  imports: [VList],\n  template: `<story-sticky-group></story-sticky-group>`,\n})\nexport class DemoComponent {}"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

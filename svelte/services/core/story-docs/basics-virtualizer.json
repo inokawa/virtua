@@ -1,0 +1,66 @@
+{
+  "components": {
+    "basics-virtualizer": {
+      "id": "basics-virtualizer",
+      "name": "Virtualizer",
+      "path": "./stories/svelte/basics/Virtualizer.stories.ts",
+      "stories": {
+        "basics-virtualizer--header-and-footer": {
+          "id": "basics-virtualizer--header-and-footer",
+          "name": "Header And Footer",
+          "snippet": "<script>\n  import { Virtualizer } from '../../../src/svelte';\n</script>\n\n<Virtualizer />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { Virtualizer } from '../../../src/svelte';\n</script>\n\n<Virtualizer",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-virtualizer--nested": {
+          "id": "basics-virtualizer--nested",
+          "name": "Nested",
+          "snippet": "<script>\n  import { Virtualizer } from '../../../src/svelte';\n</script>\n\n<Virtualizer />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { Virtualizer } from '../../../src/svelte';\n</script>\n\n<Virtualizer",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-virtualizer--reverse": {
+          "id": "basics-virtualizer--reverse",
+          "name": "Reverse",
+          "snippet": "<script>\n  import { Virtualizer } from '../../../src/svelte';\n</script>\n\n<Virtualizer />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { Virtualizer } from '../../../src/svelte';\n</script>\n\n<Virtualizer",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

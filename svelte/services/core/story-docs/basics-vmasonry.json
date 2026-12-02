@@ -1,0 +1,66 @@
+{
+  "components": {
+    "basics-vmasonry": {
+      "id": "basics-vmasonry",
+      "name": "VMasonry",
+      "path": "./stories/svelte/basics/VMasonry.stories.ts",
+      "stories": {
+        "basics-vmasonry--default": {
+          "id": "basics-vmasonry--default",
+          "name": "Default",
+          "snippet": "<script>\n  import { VMasonry } from '../../../src/svelte';\n</script>\n\n<VMasonry />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VMasonry } from '../../../src/svelte';\n</script>\n\n<VMasonry",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-vmasonry--responsive": {
+          "id": "basics-vmasonry--responsive",
+          "name": "Responsive",
+          "snippet": "<script>\n  import { VMasonry } from '../../../src/svelte';\n</script>\n\n<VMasonry />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VMasonry } from '../../../src/svelte';\n</script>\n\n<VMasonry",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        },
+        "basics-vmasonry--scroll-to": {
+          "id": "basics-vmasonry--scroll-to",
+          "name": "Scroll To",
+          "snippet": "<script>\n  import { VMasonry } from '../../../src/svelte';\n</script>\n\n<VMasonry />",
+          "warning": "The render function is not reflected in this snippet.",
+          "template": [
+            "<script>\n  import { VMasonry } from '../../../src/svelte';\n</script>\n\n<VMasonry",
+            {
+              "kind": "props",
+              "except": [],
+              "separator": " ",
+              "spread": true,
+              "text": "",
+              "space": " "
+            },
+            " />"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

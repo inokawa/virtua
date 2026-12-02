@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">8 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">8/8 infos</a><span class="filter-pill ok" aria-disabled="true">17 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">17/17 incomplete snippets</a></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>svelte2tsx</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="basics-vgrid"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="VGrid">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> VGrid</h2>
+      <div class="badges">
+        <label for="c-0-basics-vgrid-props" class="badge ok as-toggle">API description</label>
+        <label for="c-0-basics-vgrid-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-basics-vgrid-stories" class="badge ok as-toggle">4 stories · 4 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/basics/VGrid.stories.ts">basics-vgrid · ./stories/svelte/basics/VGrid.stories.ts</div>
+    
+    <div class="hint">Virtualized grid component for tabular data. See {@link VGridProps} and {@link VGridHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-basics-vgrid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-basics-vgrid-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-0-basics-vgrid-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { VGrid } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type VGridProps&lt;R = number, C = number&gt; = {
+  /**
+   * A snippet to create cell elements rendered by this component.
+   *
+   * @param row the item of {@link VGridProps.rows} at the row of the cell, or the row index if {@link VGridProps.rows} is a number
+   * @param col the item of {@link VGridProps.cols} at the column of the cell, or the column index if {@link VGridProps.cols} is a number
+   * @param cell the row index and the column index of the cell
+   */
+  children: Snippet&lt;[row: R, col: C, cell: Readonly&lt;GridCell&gt;]&gt;;
+  /** The rows of the grid. See {@link GridAxis} for the accepted values. */
+  rows: GridAxis&lt;R&gt;;
+  /** The columns of the grid. See {@link GridAxis} for the accepted values. */
+  cols: GridAxis&lt;C&gt;;
+  /** The heights of the rows. See {@link GridSize} for the accepted values. */
+  rowHeight: GridSize&lt;R&gt;;
+  /** The widths of the columns. See {@link GridSize} for the accepted values. */
+  colWidth: GridSize&lt;C&gt;;
+  /**
+   * The number of the leading rows pinned to the start, which are the column headers (`role=&quot;columnheader&quot;`).
+   *
+   * **The pinned cells are rendered over the other cells, so give them an opaque background.**
+   *
+   * @defaultValue 0
+   */
+  headerRows?: number;
+  /**
+   * Indexes of the rows which start sections. A section lasts until the next section row or the footer rows, and its first row sticks below the header rows while the section is scrolled through.
+   *
+   * **The section rows are rendered over the other cells while they stick, so give them an opaque background.**
+   */
+  sectionRows?: readonly number[];
+  /**
+   * The number of the trailing rows pinned to the end.
+   *
+   * **The pinned cells are rendered over the other cells, so give them an opaque background.**
+   *
+   * @defaultValue 0
+   */
+  footerRows?: number;
+  /**
+   * The number of the leading columns pinned to the start, the last of which is the row header (`role=&quot;rowheader&quot;`).
+   *
+   * **The pinned cells are rendered over the other cells, so give them an opaque background.**
+   *
+   * @defaultValue 0
+   */
+  headerCols?: number;
+  /**
+   * The number of the trailing columns pinned to the end.
+   *
+   * **The pinned cells are rendered over the other cells, so give them an opaque background.**
+   *
+   * @defaultValue 0
+   */
+  footerCols?: number;
+  /**
+   * Cells merged over multiple rows and/or columns. See {@link GridSpan} for the accepted values.
+   *
+   * The cell at the origin is stretched over the merged area, and the other cells in it are not rendered. Spans must not overlap each other or cross the boundaries of the pinned rows/columns or the sections. A spanning cell is not measured for `&quot;auto&quot;` sizes on the axes it spans, and doesn&#39;t enlarge those tracks.
+   */
+  spans?: readonly GridSpan[];
+  /** List of cells that should be always mounted, even when off screen. */
+  keepMounted?: readonly GridCell[];
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank cells in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /**
+   * A prop for SSR. If set, the specified amount of rows will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
+   *
+   * **Set `ssrColCount` too, as a cell is mounted only when both its row and its column are.**
+   */
+  ssrRowCount?: number;
+  /**
+   * A prop for SSR. If set, the specified amount of columns will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
+   *
+   * **Set `ssrRowCount` too, as a cell is mounted only when both its row and its column are.**
+   */
+  ssrColCount?: number;
+  /**
+   * The gap between the rows and the columns in pixels, which is not included in the sizes. Must not be changed after mount.
+   *
+   * @defaultValue 0
+   */
+  gap?: number = 0;
+  /** The header cell of the sorted column or row, and the sort order (`aria-sort`). */
+  ariaSort?: GridCell &amp; { order: &quot;ascending&quot; | &quot;descending&quot; | &quot;other&quot;; };
+  /**
+   * Callback invoked whenever the vertical scroll offset changes.
+   *
+   * @param offset Current scrollTop.
+   */
+  onverticalscroll?: (offset: number) =&gt; void;
+  /**
+   * Callback invoked whenever the horizontal scroll offset changes.
+   *
+   * @param offset Current scrollLeft. Always positive even in RTL.
+   */
+  onhorizontalscroll?: (offset: number) =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VGrid } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VGrid /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Pinned</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VGrid } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VGrid /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Columns</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VGrid } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VGrid /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll To</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VGrid } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VGrid /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="basics-virtualizer"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Virtualizer">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Virtualizer</h2>
+      <div class="badges">
+        <label for="c-1-basics-virtualizer-props" class="badge ok as-toggle">API description</label>
+        <label for="c-1-basics-virtualizer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-basics-virtualizer-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/basics/Virtualizer.stories.ts">basics-virtualizer · ./stories/svelte/basics/Virtualizer.stories.ts</div>
+    
+    <div class="hint">Customizable list virtualizer for advanced usage. See {@link VirtualizerProps} and {@link VirtualizerHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-1-basics-virtualizer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-basics-virtualizer-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-1-basics-virtualizer-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Virtualizer } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type VirtualizerProps&lt;T&gt; = {
+  /** The data items rendered by this component. */
+  data: readonly T[];
+  /** The elements renderer snippet. */
+  children: Snippet&lt;[item: T, index: number]&gt;;
+  /** Function that returns the key of an item in the list. It&#39;s recommended to specify whenever possible for performance. */
+  getKey?: (data: T, index: number) =&gt; string | number = function;
+  /**
+   * Component or element type for container element.
+   *
+   * @defaultValue &quot;div&quot;
+   */
+  as?: keyof SvelteHTMLElements = &quot;div&quot;;
+  /**
+   * Component or element type for item element.
+   *
+   * @defaultValue &quot;div&quot;
+   */
+  item?: keyof SvelteHTMLElements;
+  /** A function that provides properties/attributes for item element */
+  itemProps?: ItemProps&lt;T&gt;;
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /** Reference to the scrollable element. The default will get the direct parent element of virtualizer. */
+  scrollRef?: HTMLElement;
+  /**
+   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
+   *
+   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
+   * - If set, you can opt out estimation and use the value as initial item size.
+   */
+  itemSize?: number;
+  /** A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0. */
+  ssrCount?: number;
+  /**
+   * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.
+   *
+   * **Do not set true in any other case, as it can cause unexpected behavior.**
+   */
+  shift?: boolean = false;
+  /** If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list. */
+  horizontal?: boolean = false;
+  /** List of indexes that should be always mounted, even when off screen. */
+  keepMounted?: readonly number[];
+  /**
+   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VirtualizerHandle.getCache}.
+   *
+   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
+   */
+  cache?: CacheSnapshot;
+  /** The offset to the scrollable parent before virtualizer in pixels. If you put an element before virtualizer, you have to set its height to this prop. */
+  startMargin?: number = 0;
+  /**
+   * Callback invoked whenever scroll offset changes.
+   *
+   * @param offset Current scrollTop, or scrollLeft if horizontal: true.
+   */
+  onscroll?: (offset: number) =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Header And Footer</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { Virtualizer } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;Virtualizer /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Nested</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { Virtualizer } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;Virtualizer /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Reverse</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { Virtualizer } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;Virtualizer /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="basics-vlist"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="VList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> VList</h2>
+      <div class="badges">
+        <label for="c-2-basics-vlist-props" class="badge ok as-toggle">API description</label>
+        <label for="c-2-basics-vlist-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-basics-vlist-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/basics/VList.stories.ts">basics-vlist · ./stories/svelte/basics/VList.stories.ts</div>
+    
+    <div class="hint">Virtualized list component. See {@link VListProps} and {@link VListHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-2-basics-vlist-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-basics-vlist-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-2-basics-vlist-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { VList } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type VListProps&lt;T&gt; = {
+  /** The data items rendered by this component. */
+  data: readonly T[];
+  /** Function that returns the key of an item in the list. It&#39;s recommended to specify whenever possible for performance. */
+  getKey?: (data: T, index: number) =&gt; string | number = defaultGetKey (returns index of item);
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /**
+   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
+   *
+   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
+   * - If set, you can opt out estimation and use the value as initial item size.
+   */
+  itemSize?: number;
+  /** A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0. */
+  ssrCount?: number;
+  /**
+   * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.
+   *
+   * **Do not set true in any other case, as it can cause unexpected behavior.**
+   */
+  shift?: boolean;
+  /** If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list. */
+  horizontal?: boolean;
+  /** The elements renderer snippet. */
+  children: Snippet&lt;[item: T, index: number]&gt;;
+  /**
+   * Callback invoked whenever scroll offset changes.
+   *
+   * @param offset Current scrollTop, or scrollLeft if horizontal: true.
+   */
+  onscroll?: (offset: number) =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+  /** List of indexes that should be always mounted, even when off screen. */
+  keepMounted?: readonly number[];
+  /**
+   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VirtualizerHandle.getCache}.
+   *
+   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
+   */
+  cache?: CacheSnapshot;
+  /** A function that provides properties/attributes for item element */
+  itemProps?: ItemProps&lt;T&gt;;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VList } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VList /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Horizontal</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VList } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VList /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Controls</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VList } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VList /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="advanced-chat"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="VList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> VList</h2>
+      <div class="badges">
+        <label for="c-3-advanced-chat-props" class="badge ok as-toggle">API description</label>
+        <label for="c-3-advanced-chat-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-advanced-chat-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/advanced/Chat.stories.ts">advanced-chat · ./stories/svelte/advanced/Chat.stories.ts</div>
+    
+    <div class="hint">Virtualized list component. See {@link VListProps} and {@link VListHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-3-advanced-chat-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-advanced-chat-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-3-advanced-chat-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { VList } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type VListProps&lt;T&gt; = {
+  /** The data items rendered by this component. */
+  data: readonly T[];
+  /** Function that returns the key of an item in the list. It&#39;s recommended to specify whenever possible for performance. */
+  getKey?: (data: T, index: number) =&gt; string | number = defaultGetKey (returns index of item);
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /**
+   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
+   *
+   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
+   * - If set, you can opt out estimation and use the value as initial item size.
+   */
+  itemSize?: number;
+  /** A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0. */
+  ssrCount?: number;
+  /**
+   * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.
+   *
+   * **Do not set true in any other case, as it can cause unexpected behavior.**
+   */
+  shift?: boolean;
+  /** If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list. */
+  horizontal?: boolean;
+  /** The elements renderer snippet. */
+  children: Snippet&lt;[item: T, index: number]&gt;;
+  /**
+   * Callback invoked whenever scroll offset changes.
+   *
+   * @param offset Current scrollTop, or scrollLeft if horizontal: true.
+   */
+  onscroll?: (offset: number) =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+  /** List of indexes that should be always mounted, even when off screen. */
+  keepMounted?: readonly number[];
+  /**
+   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VirtualizerHandle.getCache}.
+   *
+   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
+   */
+  cache?: CacheSnapshot;
+  /** A function that provides properties/attributes for item element */
+  itemProps?: ItemProps&lt;T&gt;;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Chat</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VList } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VList /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="advanced-sticky-group"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="VList">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> VList</h2>
+      <div class="badges">
+        <label for="c-4-advanced-sticky-group-props" class="badge ok as-toggle">API description</label>
+        <label for="c-4-advanced-sticky-group-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-advanced-sticky-group-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/advanced/Sticky Group.stories.ts">advanced-sticky-group · ./stories/svelte/advanced/Sticky Group.stories.ts</div>
+    
+    <div class="hint">Virtualized list component. See {@link VListProps} and {@link VListHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-4-advanced-sticky-group-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-advanced-sticky-group-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-4-advanced-sticky-group-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { VList } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type VListProps&lt;T&gt; = {
+  /** The data items rendered by this component. */
+  data: readonly T[];
+  /** Function that returns the key of an item in the list. It&#39;s recommended to specify whenever possible for performance. */
+  getKey?: (data: T, index: number) =&gt; string | number = defaultGetKey (returns index of item);
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /**
+   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
+   *
+   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
+   * - If set, you can opt out estimation and use the value as initial item size.
+   */
+  itemSize?: number;
+  /** A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0. */
+  ssrCount?: number;
+  /**
+   * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.
+   *
+   * **Do not set true in any other case, as it can cause unexpected behavior.**
+   */
+  shift?: boolean;
+  /** If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list. */
+  horizontal?: boolean;
+  /** The elements renderer snippet. */
+  children: Snippet&lt;[item: T, index: number]&gt;;
+  /**
+   * Callback invoked whenever scroll offset changes.
+   *
+   * @param offset Current scrollTop, or scrollLeft if horizontal: true.
+   */
+  onscroll?: (offset: number) =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+  /** List of indexes that should be always mounted, even when off screen. */
+  keepMounted?: readonly number[];
+  /**
+   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VirtualizerHandle.getCache}.
+   *
+   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
+   */
+  cache?: CacheSnapshot;
+  /** A function that provides properties/attributes for item element */
+  itemProps?: ItemProps&lt;T&gt;;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sticky Group</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VList } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VList /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="basics-vmasonry"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="VMasonry">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> VMasonry</h2>
+      <div class="badges">
+        <label for="c-5-basics-vmasonry-props" class="badge ok as-toggle">API description</label>
+        <label for="c-5-basics-vmasonry-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-basics-vmasonry-stories" class="badge ok as-toggle">3 stories · 3 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/basics/VMasonry.stories.ts">basics-vmasonry · ./stories/svelte/basics/VMasonry.stories.ts</div>
+    
+    <div class="hint">Virtualized masonry component. See {@link VMasonryProps} and {@link VMasonryHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-basics-vmasonry-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-basics-vmasonry-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-5-basics-vmasonry-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { VMasonry } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type VMasonryProps&lt;T&gt; = {
+  /** The data items rendered by this component. */
+  data: readonly T[];
+  /** The elements renderer snippet. */
+  children: Snippet&lt;[item: T, index: number]&gt;;
+  /** Function that returns the key of an item in the list. It&#39;s recommended to specify whenever possible for performance. */
+  getKey?: (data: T, index: number) =&gt; string | number = function;
+  /** The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1. */
+  lanes?: number;
+  /**
+   * The gap between the items and the lanes in pixels, which is not included in the sizes.
+   *
+   * @defaultValue 0
+   */
+  gap?: number;
+  /**
+   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
+   *
+   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
+   * - If set, you can opt out estimation and use the value as initial item size.
+   */
+  itemSize?: number;
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /** List of indexes that should be always mounted, even when off screen. */
+  keepMounted?: readonly number[];
+  /**
+   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VMasonryHandle.getCache}.
+   *
+   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
+   */
+  cache?: CacheSnapshot;
+  /**
+   * A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
+   *
+   * **The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**
+   */
+  ssrCount?: number;
+  /**
+   * Callback invoked whenever scroll offset changes.
+   *
+   * @param offset Current scrollTop.
+   */
+  onscroll?: (offset: number) =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VMasonry } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VMasonry /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Responsive</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VMasonry } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VMasonry /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Scroll To</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { VMasonry } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;VMasonry /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="basics-windowmasonry"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WindowMasonry">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> WindowMasonry</h2>
+      <div class="badges">
+        <label for="c-6-basics-windowmasonry-props" class="badge ok as-toggle">API description</label>
+        <label for="c-6-basics-windowmasonry-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-basics-windowmasonry-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/basics/WindowMasonry.stories.ts">basics-windowmasonry · ./stories/svelte/basics/WindowMasonry.stories.ts</div>
+    
+    <div class="hint">{@link VMasonry} controlled by the window scrolling. See {@link WindowMasonryProps} and {@link WindowMasonryHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-6-basics-windowmasonry-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-basics-windowmasonry-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-6-basics-windowmasonry-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { WindowMasonry } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type WindowMasonryProps&lt;T&gt; = {
+  /** The data items rendered by this component. */
+  data: readonly T[];
+  /** The elements renderer snippet. */
+  children: Snippet&lt;[item: T, index: number]&gt;;
+  /** Function that returns the key of an item in the list. It&#39;s recommended to specify whenever possible for performance. */
+  getKey?: (data: T, index: number) =&gt; string | number = function;
+  /** The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1. */
+  lanes?: number;
+  /**
+   * The gap between the items and the lanes in pixels, which is not included in the sizes.
+   *
+   * @defaultValue 0
+   */
+  gap?: number;
+  /**
+   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
+   *
+   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
+   * - If set, you can opt out estimation and use the value as initial item size.
+   */
+  itemSize?: number;
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /**
+   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowMasonryHandle.getCache}.
+   *
+   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
+   */
+  cache?: CacheSnapshot;
+  /**
+   * A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
+   *
+   * **The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**
+   */
+  ssrCount?: number;
+  /** Callback invoked whenever scroll offset changes. */
+  onscroll?: () =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { WindowMasonry } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;WindowMasonry /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="basics-windowvirtualizer"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  has-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="WindowVirtualizer">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> WindowVirtualizer</h2>
+      <div class="badges">
+        <label for="c-7-basics-windowvirtualizer-props" class="badge ok as-toggle">API description</label>
+        <label for="c-7-basics-windowvirtualizer-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-basics-windowvirtualizer-stories" class="badge ok as-toggle">1 story · 1 incomplete</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./stories/svelte/basics/WindowVirtualizer.stories.ts">basics-windowvirtualizer · ./stories/svelte/basics/WindowVirtualizer.stories.ts</div>
+    
+    <div class="hint">{@link Virtualizer} controlled by the window scrolling. See {@link WindowVirtualizerProps} and {@link WindowVirtualizerHandle}.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-7-basics-windowvirtualizer-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-basics-windowvirtualizer-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-7-basics-windowvirtualizer-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { WindowVirtualizer } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">API description</span>
+              <span class="badge ok">svelte</span>
+            </div>
+            <pre><code>## Props
+
+```
+export type WindowVirtualizerProps&lt;T&gt; = {
+  /** The data items rendered by this component. */
+  data: readonly T[];
+  /** The elements renderer snippet. */
+  children: Snippet&lt;[item: T, index: number]&gt;;
+  /** Function that returns the key of an item in the list. It&#39;s recommended to specify whenever possible for performance. */
+  getKey?: (data: T, index: number) =&gt; string | number = function;
+  /**
+   * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
+   *
+   * @defaultValue 200
+   */
+  bufferSize?: number;
+  /**
+   * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
+   *
+   * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
+   * - If set, you can opt out estimation and use the value as initial item size.
+   */
+  itemSize?: number;
+  /** A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0. */
+  ssrCount?: number;
+  /**
+   * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.
+   *
+   * **Do not set true in any other case, as it can cause unexpected behavior.**
+   */
+  shift?: boolean = false;
+  /** If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list. */
+  horizontal?: boolean = false;
+  /**
+   * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowVirtualizerHandle.getCache}.
+   *
+   * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
+   */
+  cache?: CacheSnapshot;
+  /** Callback invoked whenever scroll offset changes. */
+  onscroll?: () =&gt; void;
+  /** Callback invoked when scrolling stops. */
+  onscrollend?: () =&gt; void;
+  /** Callback invoked when the size of the viewport or the items changes. */
+  onresize?: () =&gt; void;
+}
+```</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge info">incomplete example</span>
+              </div>
+              
+              
+              <pre><code>&lt;script&gt;
+  import { WindowVirtualizer } from &#39;../../../src/svelte&#39;;
+&lt;/script&gt;
+
+&lt;WindowVirtualizer /&gt;</code></pre>
+              <div class="snippet-warning">The render function is not reflected in this snippet.</div>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    
+    
+    
+  </div>
+</main>
+</body>
+</html>  

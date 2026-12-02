@@ -1,0 +1,21 @@
+{
+  "components": {
+    "advanced-with-pragmatic-drag-and-drop": {
+      "id": "advanced-with-pragmatic-drag-and-drop",
+      "name": "VList",
+      "path": "./stories/react/advanced/With pragmatic-drag-and-drop.stories.tsx",
+      "import": "import { DropIndicator } from '@atlaskit/pragmatic-drag-and-drop-react-drop-indicator/box';\nimport { VList } from 'virtua';",
+      "stories": {
+        "advanced-with-pragmatic-drag-and-drop--default": {
+          "id": "advanced-with-pragmatic-drag-and-drop--default",
+          "name": "With pragmatic-drag-and-drop",
+          "snippet": "const Default = () => {\n  const [items, setItems] = useState(() =>\n    Array.from({ length: 1000 }).map((_, i) => ({ id: i + 1 })),\n  );\n\n  useEffect(() => {\n    // get scrollable element of VList\n    const scrollContainer = document.getElementById(\"vlist\")!;\n\n    return combine(\n      monitorForElements({\n        onDrop({ location, source }) {\n          const target = location.current.dropTargets[0];\n          if (!target) {\n            return;\n          }\n\n          const startIndex = items.findIndex(\n            (item) => item.id === source.data.id,\n          );\n          if (startIndex < 0) {\n            return;\n          }\n\n          const indexOfTarget = items.findIndex(\n            (item) => item.id === target.data.id,\n          );\n          if (indexOfTarget < 0) {\n            return;\n          }\n\n          const finishIndex = getReorderDestinationIndex({\n            startIndex,\n            closestEdgeOfTarget: extractClosestEdge(target.data),\n            indexOfTarget,\n            axis: \"vertical\",\n          });\n\n          if (finishIndex !== startIndex) {\n            setItems((prev) => {\n              return reorder({\n                list: prev,\n                startIndex,\n                finishIndex,\n              });\n            });\n          }\n        },\n      }),\n      autoScrollForElements({\n        canScroll: () => true,\n        element: scrollContainer,\n      }),\n    );\n  }, [items]);\n\n  return (\n    <VList id=\"vlist\" style={{ width: 400, height: 600 }}>\n      {items.map((item) => (\n        <SortableItem key={item.id} id={item.id} />\n      ))}\n    </VList>\n  );\n};",
+          "template": [
+            "const Default = () => {\n  const [items, setItems] = useState(() =>\n    Array.from({ length: 1000 }).map((_, i) => ({ id: i + 1 })),\n  );\n\n  useEffect(() => {\n    // get scrollable element of VList\n    const scrollContainer = document.getElementById(\"vlist\")!;\n\n    return combine(\n      monitorForElements({\n        onDrop({ location, source }) {\n          const target = location.current.dropTargets[0];\n          if (!target) {\n            return;\n          }\n\n          const startIndex = items.findIndex(\n            (item) => item.id === source.data.id,\n          );\n          if (startIndex < 0) {\n            return;\n          }\n\n          const indexOfTarget = items.findIndex(\n            (item) => item.id === target.data.id,\n          );\n          if (indexOfTarget < 0) {\n            return;\n          }\n\n          const finishIndex = getReorderDestinationIndex({\n            startIndex,\n            closestEdgeOfTarget: extractClosestEdge(target.data),\n            indexOfTarget,\n            axis: \"vertical\",\n          });\n\n          if (finishIndex !== startIndex) {\n            setItems((prev) => {\n              return reorder({\n                list: prev,\n                startIndex,\n                finishIndex,\n              });\n            });\n          }\n        },\n      }),\n      autoScrollForElements({\n        canScroll: () => true,\n        element: scrollContainer,\n      }),\n    );\n  }, [items]);\n\n  return (\n    <VList id=\"vlist\" style={{ width: 400, height: 600 }}>\n      {items.map((item) => (\n        <SortableItem key={item.id} id={item.id} />\n      ))}\n    </VList>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
