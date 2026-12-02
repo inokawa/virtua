@@ -27,6 +27,13 @@ const config = process.env.STORYBOOK_VUE
           name: "storybook-solidjs-vite",
           options: {},
         },
+        viteFinal: async (config) => {
+          const { default: solid } = await import("@solidjs/vite-plugin");
+
+          return mergeConfig(config, {
+            plugins: [solid()],
+          });
+        },
       }
     : process.env.STORYBOOK_SVELTE
       ? {
@@ -53,7 +60,7 @@ const config = process.env.STORYBOOK_VUE
             stories: ["../stories/angular/**/*.stories.@(js|jsx|ts|tsx)"],
             addons: ["@storybook/addon-docs"],
             framework: {
-              name: "@analogjs/storybook-angular",
+              name: "@storybook/angular-vite",
               options: {
                 // the preset defaults to ./.storybook/tsconfig.json, which is
                 // not for angular only
@@ -109,6 +116,16 @@ const config = process.env.STORYBOOK_VUE
 /** @type { import('@storybook/react-vite').StorybookConfig } */
 export default {
   ...config,
+  storySorts: [
+    {
+      order: [
+        "basics",
+        ["VList", "Virtualizer", "WindowVirtualizer", "VGrid", "VMasonry"],
+        "advanced",
+        "comparisons",
+      ],
+    },
+  ],
   features: {
     // It observes document.body with a new ResizeObserver on every DOM mutation and fires ResizeObserver error in stories
     highlight: false,

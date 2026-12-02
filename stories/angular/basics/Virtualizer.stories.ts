@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/angular";
+import type { Meta, StoryObj } from "@storybook/angular-vite";
 import { Virtualizer } from "../../../src/angular";
 import { HeaderAndFooterDemo } from "./HeaderAndFooter";
 import { NestedDemo } from "./Nested";

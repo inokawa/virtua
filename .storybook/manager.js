@@ -1,7 +1,9 @@
 import { addons } from "storybook/manager-api";
 
 addons.setConfig({
-  panelPosition: "right",
+  layout: {
+    panelPosition: "right",
+  },
   selectedPanel: "storybook/docs/panel",
   layoutCustomisations: {
     showPanel: (state, defaultValue) => {
