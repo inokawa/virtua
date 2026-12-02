@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/angular";
+import type { Meta, StoryObj } from "@storybook/angular-vite";
 import { WindowVirtualizer } from "../../../src/angular";
 import { WindowVirtualizerDemo } from "./WindowVirtualizer";
 

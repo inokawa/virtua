@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/angular";
+import type { Meta, StoryObj } from "@storybook/angular-vite";
 import { VList } from "../../../src/angular";
 import { DefaultDemo } from "./Default";
 import { HorizontalDemo } from "./Horizontal";

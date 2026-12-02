@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/angular";
+import type { Meta, StoryObj } from "@storybook/angular-vite";
 import { VGrid } from "../../../src/angular";
 import { VGridDefaultDemo } from "./VGridDefault";
 import { VGridPinnedDemo } from "./VGridPinned";
