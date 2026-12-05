@@ -303,8 +303,10 @@ export const createVirtualStore = (
           // Scroll events are dispatched enough so it's ok to skip some of them.
           if (
             !isJustJumped &&
-            // Ignore until manual scrolling
-            _scrollMode === SCROLL_BY_NATIVE
+            // Ignore until manual scrolling.
+            // In shifting, the scroll by its jump is ignored above, and any other scroll is a native one started before the shift ended:
+            // the jumps in it must be deferred in iOS WebKit like in any other.
+            _scrollMode !== SCROLL_BY_MANUAL_SCROLL
           ) {
             _scrollDirection = delta < 0 ? SCROLL_UP : SCROLL_DOWN;
           }
