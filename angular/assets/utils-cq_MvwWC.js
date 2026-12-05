@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BysEHYfo.js";import{B as t,h as n}from"./angular-platform-CgV9LHfN.js";var defaultGetKey,r;function init_utils(){return(init_utils=e((()=>{n(),defaultGetKey=(e,t)=>`_`+t,r=new t(`virtua-item-template`)})))()}export{defaultGetKey as n,init_utils as r,r as t};

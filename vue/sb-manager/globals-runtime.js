@@ -2928,7 +2928,7 @@ var init_url = __esmMin((() => {
 //#region src/manager-api/version.ts
 var version;
 var init_version = __esmMin((() => {
-	version = "11.0.0";
+	version = "11.0.2";
 }));
 //#endregion
 //#region src/manager-api/modules/versions.ts

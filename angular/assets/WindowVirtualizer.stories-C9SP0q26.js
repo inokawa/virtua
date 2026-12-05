@@ -1,0 +1,41 @@
+import{n as e}from"./rolldown-runtime-BysEHYfo.js";import{C as t,E as n,G as r,H as i,I as a,K as o,P as s,S as c,_ as l,f as u,g as d,h as f,i as p,j as m,k as h,l as g,o as _,p as v,w as y,x as b,y as x,z as S}from"./angular-platform-CgV9LHfN.js";import{d as C,i as w,p as T,r as E}from"./driver-Bg3XfwQ4.js";import{i as D,n as O,r as k,t as A}from"./ListItem-CpuM7saN.js";import{n as j,r as M}from"./utils-cq_MvwWC.js";var __esDecorate$1,__runInitializers$1,N;function init_WindowVirtualizer(){return(init_WindowVirtualizer=e((()=>{f(),p(),T(),D(),w(),O(),M(),__esDecorate$1=function(e,t,n,r,i,a){function accept(e){if(e!==void 0&&typeof e!=`function`)throw TypeError(`Function expected`);return e}for(var o=r.kind,s=o===`getter`?`get`:o===`setter`?`set`:`value`,c=!t&&e?r.static?e:e.prototype:null,l=t||(c?Object.getOwnPropertyDescriptor(c,r.name):{}),u,d=!1,f=n.length-1;f>=0;f--){var p={};for(var m in r)p[m]=m===`access`?{}:r[m];for(var m in r.access)p.access[m]=r.access[m];p.addInitializer=function(e){if(d)throw TypeError(`Cannot add initializers after decoration has completed`);a.push(accept(e||null))};var h=(0,n[f])(o===`accessor`?{get:l.get,set:l.set}:l[s],p);if(o===`accessor`){if(h===void 0)continue;if(typeof h!=`object`||!h)throw TypeError(`Object expected`);(u=accept(h.get))&&(l.get=u),(u=accept(h.set))&&(l.set=u),(u=accept(h.init))&&i.unshift(u)}else(u=accept(h))&&(o===`field`?i.unshift(u):l[s]=u)}c&&Object.defineProperty(c,r.name,l),d=!0},__runInitializers$1=function(e,t,n){for(var r=arguments.length>2,i=0;i<t.length;i++)n=r?t[i].call(e,n):t[i].call(e);return r?n:void 0},N=(()=>{let e=[y({selector:`virtua-window-virtualizer, [virtuaWindowVirtualizer]`,changeDetection:t.OnPush,imports:[A,_],host:{"[style]":`containerStyle()`},template:`
+    @for (item of items(); track item.key) {
+      <div
+        virtuaListItem
+        [index]="item.index"
+        [offset]="item.offset"
+        [hide]="item.hide"
+        [horizontal]="horizontal()"
+        [isSSR]="isSSR()"
+        [resizer]="driver.$observeItem"
+      >
+        <ng-container
+          [ngTemplateOutlet]="template()"
+          [ngTemplateOutletContext]="{
+            $implicit: item.data,
+            index: item.index,
+          }"
+        />
+      </div>
+    }
+  `})],f,p=[],w;var WindowVirtualizer=class{static{w=this}static{let t=typeof Symbol==`function`&&Symbol.metadata?Object.create(null):void 0;__esDecorate$1(null,f={value:w},e,{kind:`class`,name:w.name,metadata:t},null,p),WindowVirtualizer=w=f.value,t&&Object.defineProperty(w,Symbol.metadata,{enumerable:!0,configurable:!0,writable:!0,value:t})}data=d.required();getKey=d(j);bufferSize=d();itemSize=d();ssrCount=d();shift=d(!1);horizontal=d(!1);cacheProp=d(void 0,{alias:`cache`});scrolled=l();scrollEnded=l();resized=l();template=v.required(s);_store;_unsubscribe;_layout;driver;_element=r(n).nativeElement;_appRef=r(c);_stateVersion=o(void 0);isSSR=o(!1);items=x(()=>{this._stateVersion();let e=this._store,t=this.data(),n=this.getKey(),[r,i]=e.$getRange(this.bufferSize()),a=[];for(let o=r;o<=i;o++){let r=t[o];a.push({key:n(r,o),index:o,data:r,offset:e.$getItemOffset(o),hide:this._layout.$isSizeEqual(o)})}return a});containerStyle=x(()=>{this._stateVersion();let e=this.horizontal(),t=this._store.$getTotalSize();return{display:`block`,contain:`size style`,flex:`none`,position:`relative`,width:e?t+`px`:`100%`,height:e?`100%`:t+`px`,"pointer-events":this._store.$isScrolling()?`none`:void 0}});constructor(){i(()=>{let e=this.data().length;this._store&&this._store.$update(5,e,b(this.shift))}),a({read:()=>{this.isSSR.set(!1),this.driver.$observe(this._element)}}),u({read:()=>{this._stateVersion(),this.driver.$effect()}}),r(S).onDestroy(()=>{this._unsubscribe?.(),this.driver?.$dispose()})}ngOnInit(){let e=this.itemSize(),t=this.ssrCount();this.isSSR.set(!!t);let n=this._layout=k(this.data().length,e,this.cacheProp()),r=this._store=C(n,t);this.driver=E(r,n,this.horizontal()),this._unsubscribe=r.$subscribe((e,t)=>{e&1&&(this._stateVersion.set(r.$getStateVersion()),t&&this._appRef.tick()),e&4&&this.scrolled.emit(),e&8&&this.scrollEnded.emit(),e&2&&this.resized.emit()}),this._stateVersion.set(r.$getStateVersion())}get cache(){return this._layout.$snapshot()}get scrollOffset(){return this._store.$getScrollOffset()}get viewportSize(){return this._store.$getViewportSize()}findItemIndex(e){return this._layout.$findIndex(e-this._store.$getBaseOffset())}getItemOffset(e){return this._store.$getItemOffset(e)}getItemSize(e){return this._layout.$getItemSize(e)}scrollToIndex(e,t){this.driver.$scroll(e,t)}static ctorParameters=()=>[];static propDecorators={data:[{type:h,args:[{isSignal:!0,alias:`data`,required:!0}]}],getKey:[{type:h,args:[{isSignal:!0,alias:`getKey`,required:!1}]}],bufferSize:[{type:h,args:[{isSignal:!0,alias:`bufferSize`,required:!1}]}],itemSize:[{type:h,args:[{isSignal:!0,alias:`itemSize`,required:!1}]}],ssrCount:[{type:h,args:[{isSignal:!0,alias:`ssrCount`,required:!1}]}],shift:[{type:h,args:[{isSignal:!0,alias:`shift`,required:!1}]}],horizontal:[{type:h,args:[{isSignal:!0,alias:`horizontal`,required:!1}]}],cacheProp:[{type:h,args:[{isSignal:!0,alias:`cache`,required:!1}]}],scrolled:[{type:m,args:[`scrolled`]}],scrollEnded:[{type:m,args:[`scrollEnded`]}],resized:[{type:m,args:[`resized`]}],template:[{type:g,args:[s,{isSignal:!0}]}]};static{__runInitializers$1(w,p)}};return w})()})))()}var __esDecorate,__runInitializers,P,F;function init_WindowVirtualizer$1(){return(init_WindowVirtualizer$1=e((()=>{f(),init_WindowVirtualizer(),__esDecorate=function(e,t,n,r,i,a){function accept(e){if(e!==void 0&&typeof e!=`function`)throw TypeError(`Function expected`);return e}for(var o=r.kind,s=o===`getter`?`get`:o===`setter`?`set`:`value`,c=!t&&e?r.static?e:e.prototype:null,l=t||(c?Object.getOwnPropertyDescriptor(c,r.name):{}),u,d=!1,f=n.length-1;f>=0;f--){var p={};for(var m in r)p[m]=m===`access`?{}:r[m];for(var m in r.access)p.access[m]=r.access[m];p.addInitializer=function(e){if(d)throw TypeError(`Cannot add initializers after decoration has completed`);a.push(accept(e||null))};var h=(0,n[f])(o===`accessor`?{get:l.get,set:l.set}:l[s],p);if(o===`accessor`){if(h===void 0)continue;if(typeof h!=`object`||!h)throw TypeError(`Object expected`);(u=accept(h.get))&&(l.get=u),(u=accept(h.set))&&(l.set=u),(u=accept(h.init))&&i.unshift(u)}else(u=accept(h))&&(o===`field`?i.unshift(u):l[s]=u)}c&&Object.defineProperty(c,r.name,l),d=!0},__runInitializers=function(e,t,n){for(var r=arguments.length>2,i=0;i<t.length;i++)n=r?t[i].call(e,n):t[i].call(e);return r?n:void 0},P=[20,40,80,77],F=(()=>{let e=[y({selector:`story-window-virtualizer`,imports:[N],template:`
+    <div style="padding: 200px 100px;">
+      <div style="border: solid 1px gray;">
+        <virtua-window-virtualizer [data]="data" [getKey]="getKey">
+          <ng-template let-item let-index="index">
+            <div
+              [style.height.px]="item"
+              style="background: white; border-bottom: solid 1px #ccc;"
+            >
+              {{ index }}
+            </div>
+          </ng-template>
+        </virtua-window-virtualizer>
+      </div>
+    </div>
+  `})],t,n=[],r;var WindowVirtualizerDemo=class{static{r=this}static{let i=typeof Symbol==`function`&&Symbol.metadata?Object.create(null):void 0;__esDecorate(null,t={value:r},e,{kind:`class`,name:r.name,metadata:i},null,n),WindowVirtualizerDemo=r=t.value,i&&Object.defineProperty(r,Symbol.metadata,{enumerable:!0,configurable:!0,writable:!0,value:i}),__runInitializers(r,n)}data=Array.from({length:1e3}).map((e,t)=>P[t%4]);getKey=(e,t)=>t};return r})()})))()}var I,L,R;function init_WindowVirtualizer_stories(){return(init_WindowVirtualizer_stories=e((()=>{init_WindowVirtualizer(),init_WindowVirtualizer$1(),I={component:N},L={render:()=>({template:`<story-window-virtualizer></story-window-virtualizer>`,moduleMetadata:{imports:[F]}})},R=[`Default`],L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+  render: () => ({
+    template: \`<story-window-virtualizer></story-window-virtualizer>\`,
+    moduleMetadata: { imports: [WindowVirtualizerDemo] },
+  }),
+}`,...L.parameters?.docs?.source}}}})))()}init_WindowVirtualizer_stories();export{L as Default,R as __namedExportsOrder,I as default};

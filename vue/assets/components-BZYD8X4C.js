@@ -1,0 +1,1 @@
+import{X as e,Z as t}from"./DocsRenderer-VNB4F7I7-BV3EwMBl.js";t();export{e as createCopyToClipboardFunction};
