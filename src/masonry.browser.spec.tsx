@@ -285,8 +285,8 @@ describe("resize jump compensation", () => {
         const next = `${viewport.scrollTop},${viewport.scrollHeight}`;
         stable = next === prev ? stable + 1 : 0;
         prev = next;
-        // The store keeps the scrolling state until 150ms after the last scroll event
-        settled = stable >= 3 && performance.now() - lastScrollTime > 200;
+        // The store keeps the scrolling state until 150ms and two frames after the last scroll event
+        settled = stable >= 3 && performance.now() - lastScrollTime > 300;
       }
       viewport.removeEventListener("scroll", onScroll);
       expect(settled).toBe(true);

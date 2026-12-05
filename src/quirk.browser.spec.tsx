@@ -291,6 +291,65 @@ it("no scroll end is reported on mount", async () => {
   expect(scrollEnds).toBe(0);
 });
 
+describe("scroll end", () => {
+  const mount = async () => {
+    const scrollEnds = { count: 0 };
+    const root = render(
+      <div style={{ height: 400, overflowY: "auto" }}>
+        <Virtualizer
+          data={items}
+          itemSize={30}
+          onScrollEnd={() => scrollEnds.count++}
+        >
+          {(i) => (
+            <div key={i} style={{ height: 30 }}>
+              item-{i}
+            </div>
+          )}
+        </Virtualizer>
+      </div>,
+    );
+    await expectVirtualized(root, "item-0", `item-${items.length - 1}`);
+    const { viewport } = await getVirtualizer(root);
+    return { viewport, scrollEnds };
+  };
+  const scrolled = (viewport: HTMLElement) =>
+    new Promise((resolve) =>
+      viewport.addEventListener("scroll", resolve, { once: true }),
+    );
+
+  it("is not reported before the scroll event waiting for the next rendering update", async () => {
+    const { viewport, scrollEnds } = await mount();
+
+    viewport.scrollTop = 100;
+    await scrolled(viewport);
+    // This timer is set just after the 150ms timer of the scroll end with the same delay, so it fires just after it
+    await delay(150);
+    // The scroll goes on, and its event is dispatched in the next rendering update
+    viewport.scrollTop = 200;
+    await delay(400);
+
+    expect(scrollEnds.count).toBe(1);
+  });
+
+  it("is not reported while the main thread is too busy to receive the scroll events", async () => {
+    const { viewport, scrollEnds } = await mount();
+
+    viewport.scrollTop = 100;
+    await scrolled(viewport);
+    await delay(100);
+    // The scroll goes on while the main thread is busy until after the 150ms timer of the scroll end is due
+    viewport.scrollTop = 200;
+    const until = performance.now() + 100;
+    while (performance.now() < until) {
+      // keep the main thread busy
+    }
+    await delay(400);
+
+    expect(scrollEnds.count).toBe(1);
+  });
+});
+
 it("position: fixed viewport (Virtualizer)", async () => {
   const root = render(
     <div

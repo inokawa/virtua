@@ -219,6 +219,11 @@ const createScrollObserver = (
   let cancelScroll: (() => void) | undefined;
 
   let scrollEndTimer: ReturnType<typeof timeout> | undefined;
+  let scrollEndFrame = 0;
+  let quietFrames = 0;
+
+  const doc = scroller.ownerDocument;
+  const win = doc.defaultView!;
 
   const scrollOffsetKey = isHorizontal ? "scrollLeft" : "scrollTop";
   const scrollToKey = isHorizontal ? "left" : "top";
@@ -257,14 +262,27 @@ const createScrollObserver = (
 
       // Wait while wheeling or touching
       scheduleScrollEnd();
+    } else if (quietFrames < 2 && !doc.hidden) {
+      // Scroll events are dispatched in the rendering update, before its animation frame callbacks.
+      // https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering
+      // While the main thread is busy, a scroll running off the main thread (e.g. momentum scrolling in iOS) goes on and its events wait,
+      // so the timer may fire in the middle of the scroll, before them.
+      // The first frame receives the events that were waiting, and the second one receives the event of a scroll made during the first.
+      quietFrames++;
+      scrollEndFrame = win.requestAnimationFrame(onScrollEnd);
     } else {
       justTouchEnded = false;
 
       store.$update(ACTION_SCROLL_END);
     }
   };
-  const scheduleScrollEnd = () => {
+  const cancelScrollEnd = () => {
     cancelTimeout(scrollEndTimer);
+    win.cancelAnimationFrame(scrollEndFrame);
+  };
+  const scheduleScrollEnd = () => {
+    cancelScrollEnd();
+    quietFrames = 0;
     scrollEndTimer = timeout(onScrollEnd, 150);
   };
 
@@ -338,7 +356,7 @@ const createScrollObserver = (
       viewport.removeEventListener("touchstart", onTouchStart);
       viewport.removeEventListener("touchend", onTouchEnd);
       viewport.removeEventListener("touchcancel", onTouchEnd);
-      cancelTimeout(scrollEndTimer);
+      cancelScrollEnd();
       cancelScroll && cancelScroll();
     },
     _fixScrollJump: () => {
