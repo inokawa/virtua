@@ -8,7 +8,7 @@ import {
 } from "vue";
 import {
   Virtualizer,
-  VirtualizerProps,
+  type VirtualizerProps,
   type VirtualizerHandle,
 } from "./Virtualizer.js";
 

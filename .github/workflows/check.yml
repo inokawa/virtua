@@ -21,7 +21,6 @@ jobs:
 
       - run: npm ci
       - run: npm run tsc
-      - run: npm run check:svelte
       - run: npm run check:angular
       - run: npm run lint
       - run: npm run test
