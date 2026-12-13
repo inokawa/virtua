@@ -3,7 +3,7 @@ import { it, expect, describe } from "vitest";
 import { defineComponent } from "vue";
 import { WindowVirtualizer } from "./WindowVirtualizer.js";
 import { setupResizeJsDom } from "../../spec/jsdom/dom.js";
-import { render, SlotType } from "../../spec/jsdom/vue.js";
+import { render, type SlotType } from "../../spec/jsdom/vue.js";
 import { range } from "../../spec/utils.js";
 
 setupResizeJsDom({
