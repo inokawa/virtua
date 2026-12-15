@@ -500,8 +500,10 @@ export const createContainerDriver = (
           scrollObserver!._sync();
           store.$update(ACTION_VIEWPORT_RESIZE, isHorizontal ? width : height);
         }
-        // Skip zero-sized rects that may be observed under `display: none` style
-      } else if ((target as HTMLElement).offsetParent) {
+        // Skip zero-sized rects that may be observed under `display: none` style,
+        // or in WebKit for elements inserted while a stylesheet is loading.
+        // Check the size first, because reading offsetParent creates the box there.
+      } else if ((width || height) && (target as HTMLElement).offsetParent) {
         const index = mountedIndexes.get(target as HTMLElement);
         // https://github.com/inokawa/virtua/issues/417
         // https://github.com/inokawa/virtua/issues/885
@@ -647,8 +649,10 @@ export const createWindowDriver = (
         scrollObserver!._sync();
         // Scrollbar appearance/disappearance changes client size without firing window resize events
         onViewportResize!();
-        // Skip zero-sized rects that may be observed under `display: none` style
-      } else if ((target as HTMLElement).offsetParent) {
+        // Skip zero-sized rects that may be observed under `display: none` style,
+        // or in WebKit for elements inserted while a stylesheet is loading.
+        // Check the size first, because reading offsetParent creates the box there.
+      } else if ((width || height) && (target as HTMLElement).offsetParent) {
         const index = mountedIndexes.get(target as HTMLElement);
         // https://github.com/inokawa/virtua/issues/417
         // https://github.com/inokawa/virtua/issues/885
@@ -839,8 +843,10 @@ export const createContainerGridDriver = (
           rowStore.$update(ACTION_VIEWPORT_RESIZE, height);
           colStore.$update(ACTION_VIEWPORT_RESIZE, width);
         }
-        // Skip zero-sized rects that may be observed under `display: none` style
-      } else if ((target as HTMLElement).offsetParent) {
+        // Skip zero-sized rects that may be observed under `display: none` style,
+        // or in WebKit for elements inserted while a stylesheet is loading.
+        // Check the size first, because reading offsetParent creates the box there.
+      } else if ((width || height) && (target as HTMLElement).offsetParent) {
         const index = mountedIndexes.get(target);
         if (index) {
           const [rowIndex, colIndex] = index;

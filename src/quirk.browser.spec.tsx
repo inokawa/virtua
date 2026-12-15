@@ -79,6 +79,18 @@ const waitForZeroSizeNotification = (target: Element) => {
   });
 };
 
+const waitForSizeNotification = (target: Element) => {
+  return new Promise<void>((resolve) => {
+    const observer = new ResizeObserver((entries) => {
+      if (entries.some((entry) => entry.contentRect.height > 0)) {
+        observer.disconnect();
+        resolve();
+      }
+    });
+    observer.observe(target);
+  });
+};
+
 // Waits for the scroll event so that it is dispatched before the virtualizer starts observing
 const scrollBeforeMount = (scroller: HTMLElement, offset: number) => {
   const scrolled = new Promise<void>((resolve) => {
@@ -342,6 +354,99 @@ it("position: fixed viewport (VGrid)", async () => {
     "row-0/col-0",
     `row-${ROWS - 1}/col-${COLS - 1}`,
   );
+});
+
+// WebKit doesn't create boxes for elements inserted while a stylesheet is loading, and ResizeObserver reports 0x0 for them
+const loadStylesheet = () => {
+  const link = document.head.appendChild(document.createElement("link"));
+  link.rel = "stylesheet";
+  link.href = `/__pending.css?${Math.random()}`;
+  onTestFinished(() => link.remove());
+  return new Promise<void>((resolve) => {
+    link.onload = link.onerror = () => resolve();
+  });
+};
+
+it("items mounted while a stylesheet is loading (Virtualizer)", async () => {
+  const COUNT = 6;
+  const List = ({ data }: { data: number[] }) => (
+    <div style={{ height: 400, overflowY: "auto" }}>
+      <Virtualizer data={data}>
+        {(i) => (
+          <div key={i} style={{ height: 30 }}>
+            item-{i}
+          </div>
+        )}
+      </Virtualizer>
+    </div>
+  );
+  const root = render(<List data={[]} />);
+  const { viewport } = await getVirtualizer(root);
+  // Wait for the viewport to be measured before the stylesheet starts loading
+  await waitForSizeNotification(viewport);
+
+  const loaded = loadStylesheet();
+  flushSync(() => rerender(root, <List data={range(COUNT)} />));
+  await loaded;
+
+  for (let i = 0; i < COUNT; i++) {
+    await expect.poll(() => root.textContent).toContain(`item-${i}`);
+  }
+});
+
+it("items mounted while a stylesheet is loading (WindowVirtualizer)", async () => {
+  const COUNT = 6;
+  const List = ({ data }: { data: number[] }) => (
+    <WindowVirtualizer data={data}>
+      {(i) => (
+        <div key={i} style={{ height: 30 }}>
+          item-{i}
+        </div>
+      )}
+    </WindowVirtualizer>
+  );
+  const root = render(<List data={[]} />);
+  await getVirtualizer(root);
+  await waitForSizeNotification(document.documentElement);
+
+  const loaded = loadStylesheet();
+  flushSync(() => rerender(root, <List data={range(COUNT)} />));
+  await loaded;
+
+  for (let i = 0; i < COUNT; i++) {
+    await expect.poll(() => root.textContent).toContain(`item-${i}`);
+  }
+});
+
+it("cells mounted while a stylesheet is loading (VGrid)", async () => {
+  const COUNT = 4;
+  const Grid = ({ count }: { count: number }) => (
+    <VGrid
+      rows={count}
+      rowHeight="auto"
+      cols={count}
+      colWidth="auto"
+      style={{ width: 400, height: 400 }}
+    >
+      {(rowIndex, colIndex) => (
+        <div style={{ width: 60, height: 30 }}>
+          {rowIndex}/{colIndex}
+        </div>
+      )}
+    </VGrid>
+  );
+  const root = render(<Grid count={0} />);
+  // The grid is its own viewport
+  await expect.poll(() => root.firstElementChild).not.toBeNull();
+  await waitForSizeNotification(root.firstElementChild!);
+
+  const loaded = loadStylesheet();
+  flushSync(() => rerender(root, <Grid count={COUNT} />));
+  await loaded;
+
+  for (let i = 0; i < COUNT; i++) {
+    await expect.poll(() => root.textContent).toContain(`${i}/${i}`);
+  }
 });
 
 it("hidden document does not cancel imperative scroll", async () => {
