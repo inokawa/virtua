@@ -72,8 +72,8 @@ const settle = async (viewport: HTMLElement, container: HTMLElement) => {
     stable = next === prev ? stable + 1 : 0;
     prev = next;
     // A single unchanged frame can fall in the middle of a multi frame correction, so a few in a row are required.
-    // The store keeps the scrolling state until 150ms after the last scroll event
-    settled = stable >= 3 && performance.now() - lastScrollTime > 200;
+    // The store keeps the scrolling state until 150ms and two frames after the last scroll event
+    settled = stable >= 3 && performance.now() - lastScrollTime > 300;
   }
   target.removeEventListener("scroll", onScroll);
   expect(settled).toBe(true);
