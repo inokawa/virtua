@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import vueJsx from "@vitejs/plugin-vue-jsx";
 import solid from "@solidjs/vite-plugin";
@@ -18,6 +19,19 @@ const ssrCommands = (entry: string) => ({
 
 // These waits finish within a frame or two, so the default 50ms interval dominates them.
 const browserPoll = { poll: { timeout: 2000, interval: 10 } };
+
+// Serves a stylesheet with a delay, so that a test can insert elements while it is loading
+const pendingStylesheet = (): Plugin => ({
+  name: "pending-stylesheet",
+  configureServer(server) {
+    server.middlewares.use("/__pending.css", (_req, res) => {
+      setTimeout(() => {
+        res.setHeader("Content-Type", "text/css");
+        res.end("");
+      }, 300);
+    });
+  },
+});
 
 const testBrowser = (...browsers: ("chromium" | "firefox" | "webkit")[]) => ({
   enabled: true,
@@ -99,7 +113,7 @@ export default defineConfig({
         },
       },
       {
-        plugins: [react()],
+        plugins: [react(), pendingStylesheet()],
         test: {
           name: "browser-core",
           expect: browserPoll,
