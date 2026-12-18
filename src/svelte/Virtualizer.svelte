@@ -49,7 +49,7 @@
   const layout = createListLayout(data.length, itemSize, cache);
   const store = createVirtualStore(layout, ssrCount);
   const driver = createContainerDriver(store, layout, horizontal);
-  const unsubscribe = store.$subscribe((flag) => {
+  const unsubscribe = store.$subscribe((flag: number) => {
     if (flag & UPDATE_VIRTUAL_STATE) {
       stateVersion = store.$getStateVersion();
     }

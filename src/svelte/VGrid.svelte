@@ -92,7 +92,7 @@
       });
     }
   };
-  const unsubscribeRow = rowStore.$subscribe((flag) => {
+  const unsubscribeRow = rowStore.$subscribe((flag: number) => {
     if (flag & UPDATE_VIRTUAL_STATE) {
       rerender();
     }
@@ -107,7 +107,7 @@
       notifyResize();
     }
   });
-  const unsubscribeCol = colStore.$subscribe((flag) => {
+  const unsubscribeCol = colStore.$subscribe((flag: number) => {
     if (flag & UPDATE_VIRTUAL_STATE) {
       rerender();
     }
