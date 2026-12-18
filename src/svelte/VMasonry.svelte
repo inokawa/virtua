@@ -51,7 +51,7 @@
   );
   const store = createVirtualStore(layout, ssrCount);
   const driver = createContainerDriver(store, layout, false);
-  const unsubscribe = store.$subscribe((flag) => {
+  const unsubscribe = store.$subscribe((flag: number) => {
     if (flag & UPDATE_VIRTUAL_STATE) {
       stateVersion = store.$getStateVersion();
     }
