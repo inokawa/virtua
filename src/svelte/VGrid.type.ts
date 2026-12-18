@@ -44,88 +44,88 @@ export interface VGridProps<R = number, C = number> extends Omit<
    * **The pinned cells are rendered over the other cells, so give them an opaque background.**
    * @defaultValue 0
    */
-  headerRows?: number;
+  headerRows?: number | undefined;
   /**
    * Indexes of the rows which start sections. A section lasts until the next section row or the footer rows, and its first row sticks below the header rows while the section is scrolled through.
    *
    * **The section rows are rendered over the other cells while they stick, so give them an opaque background.**
    */
-  sectionRows?: readonly number[];
+  sectionRows?: readonly number[] | undefined;
   /**
    * The number of the trailing rows pinned to the end.
    *
    * **The pinned cells are rendered over the other cells, so give them an opaque background.**
    * @defaultValue 0
    */
-  footerRows?: number;
+  footerRows?: number | undefined;
   /**
    * The number of the leading columns pinned to the start, the last of which is the row header (`role="rowheader"`).
    *
    * **The pinned cells are rendered over the other cells, so give them an opaque background.**
    * @defaultValue 0
    */
-  headerCols?: number;
+  headerCols?: number | undefined;
   /**
    * The number of the trailing columns pinned to the end.
    *
    * **The pinned cells are rendered over the other cells, so give them an opaque background.**
    * @defaultValue 0
    */
-  footerCols?: number;
+  footerCols?: number | undefined;
   /**
    * Cells merged over multiple rows and/or columns. See {@link GridSpan} for the accepted values.
    *
    * The cell at the origin is stretched over the merged area, and the other cells in it are not rendered. Spans must not overlap each other or cross the boundaries of the pinned rows/columns or the sections. A spanning cell is not measured for `"auto"` sizes on the axes it spans, and doesn't enlarge those tracks.
    */
-  spans?: readonly GridSpan[];
+  spans?: readonly GridSpan[] | undefined;
   /**
    * List of cells that should be always mounted, even when off screen.
    */
-  keepMounted?: readonly GridCell[];
+  keepMounted?: readonly GridCell[] | undefined;
   /**
    * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank cells in fast scrolling.
    * @defaultValue 200
    */
-  bufferSize?: number;
+  bufferSize?: number | undefined;
   /**
    * A prop for SSR. If set, the specified amount of rows will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
    *
    * **Set `ssrColCount` too, as a cell is mounted only when both its row and its column are.**
    */
-  ssrRowCount?: number;
+  ssrRowCount?: number | undefined;
   /**
    * A prop for SSR. If set, the specified amount of columns will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
    *
    * **Set `ssrRowCount` too, as a cell is mounted only when both its row and its column are.**
    */
-  ssrColCount?: number;
+  ssrColCount?: number | undefined;
   /**
    * The gap between the rows and the columns in pixels, which is not included in the sizes. Must not be changed after mount.
    * @defaultValue 0
    */
-  gap?: number;
+  gap?: number | undefined;
   /**
    * The header cell of the sorted column or row, and the sort order (`aria-sort`).
    */
-  ariaSort?: GridCell & { order: "ascending" | "descending" | "other" };
+  ariaSort?: GridCell & { order: "ascending" | "descending" | "other" } | undefined;
   /**
    * Callback invoked whenever the vertical scroll offset changes.
    * @param offset Current scrollTop.
    */
-  onverticalscroll?: (offset: number) => void;
+  onverticalscroll?: ((offset: number) => void) | undefined;
   /**
    * Callback invoked whenever the horizontal scroll offset changes.
    * @param offset Current scrollLeft. Always positive even in RTL.
    */
-  onhorizontalscroll?: (offset: number) => void;
+  onhorizontalscroll?: ((offset: number) => void) | undefined;
   /**
    * Callback invoked when scrolling stops.
    */
-  onscrollend?: () => void;
+  onscrollend?: (() => void) | undefined;
   /**
    * Callback invoked when the size of the viewport or the items changes.
    */
-  onresize?: () => void;
+  onresize?: (() => void) | undefined;
 }
 
 /**

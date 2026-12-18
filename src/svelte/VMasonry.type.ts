@@ -18,7 +18,7 @@ export interface VMasonryProps<T> extends ViewportComponentAttributes {
    * Function that returns the key of an item in the list. It's recommended to specify whenever possible for performance.
    * @default defaultGetKey (returns index of item)
    */
-  getKey?: (data: T, index: number) => string | number;
+  getKey?: ((data: T, index: number) => string | number) | undefined;
   /**
    * The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1.
    */
@@ -27,48 +27,48 @@ export interface VMasonryProps<T> extends ViewportComponentAttributes {
    * The gap between the items and the lanes in pixels, which is not included in the sizes.
    * @defaultValue 0
    */
-  gap?: number;
+  gap?: number | undefined;
   /**
    * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
    *
    * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
    * - If set, you can opt out estimation and use the value as initial item size.
    */
-  itemSize?: number;
+  itemSize?: number | undefined;
   /**
    * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
    * @defaultValue 200
    */
-  bufferSize?: number;
+  bufferSize?: number | undefined;
   /**
    * List of indexes that should be always mounted, even when off screen.
    */
-  keepMounted?: readonly number[];
+  keepMounted?: readonly number[] | undefined;
   /**
    * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link VMasonryHandle.getCache}.
    *
    * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
    */
-  cache?: CacheSnapshot;
+  cache?: CacheSnapshot | undefined;
   /**
    * A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
    *
    * **The items are hidden until they are measured in the browser, so also pass their sizes with `cache` to show them on the server.**
    */
-  ssrCount?: number;
+  ssrCount?: number | undefined;
   /**
    * Callback invoked whenever scroll offset changes.
    * @param offset Current scrollTop.
    */
-  onscroll?: (offset: number) => void;
+  onscroll?: ((offset: number) => void) | undefined;
   /**
    * Callback invoked when scrolling stops.
    */
-  onscrollend?: () => void;
+  onscrollend?: (() => void) | undefined;
   /**
    * Callback invoked when the size of the viewport or the items changes.
    */
-  onresize?: () => void;
+  onresize?: (() => void) | undefined;
 }
 
 /**

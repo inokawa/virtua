@@ -17,51 +17,51 @@ export interface WindowVirtualizerProps<T> {
    * Function that returns the key of an item in the list. It's recommended to specify whenever possible for performance.
    * @default defaultGetKey (returns index of item)
    */
-  getKey?: (data: T, index: number) => string | number;
+  getKey?: ((data: T, index: number) => string | number) | undefined;
   /**
    * Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
    * @defaultValue 200
    */
-  bufferSize?: number;
+  bufferSize?: number | undefined;
   /**
    * Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
    *
    * - If not set, initial item sizes will be automatically estimated from measured sizes. This is recommended for most cases.
    * - If set, you can opt out estimation and use the value as initial item size.
    */
-  itemSize?: number;
+  itemSize?: number | undefined;
   /**
    * A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
    */
-  ssrCount?: number;
+  ssrCount?: number | undefined;
   /**
    * Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.
    *
    * **Do not set true in any other case, as it can cause unexpected behavior.**
    */
-  shift?: boolean;
+  shift?: boolean | undefined;
   /**
    * If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list.
    */
-  horizontal?: boolean;
+  horizontal?: boolean | undefined;
   /**
    * You can restore cache by passing a {@link CacheSnapshot} on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from {@link WindowVirtualizerHandle.getCache}.
    *
    * **The length of items should be the same as when you take the snapshot, otherwise restoration may not work as expected.**
    */
-  cache?: CacheSnapshot;
+  cache?: CacheSnapshot | undefined;
   /**
    * Callback invoked whenever scroll offset changes.
    */
-  onscroll?: () => void;
+  onscroll?: (() => void) | undefined;
   /**
    * Callback invoked when scrolling stops.
    */
-  onscrollend?: () => void;
+  onscrollend?: (() => void) | undefined;
   /**
    * Callback invoked when the size of the viewport or the items changes.
    */
-  onresize?: () => void;
+  onresize?: (() => void) | undefined;
 }
 
 /**
