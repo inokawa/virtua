@@ -1411,6 +1411,29 @@ describe("shift compensation", () => {
     expect(relativeTop(viewport, item)).toBe(top);
   });
 
+  it("detects a scroll which starts right after prepending", async () => {
+    const ADDED_COUNT = 4;
+    let items = range(84);
+    const root = render(<List items={items} />);
+    const { viewport, container } = await getVirtualizer(root);
+    await expect.poll(() => getItem(container, "item-0")).toBeDefined();
+    viewport.scrollTop += 800;
+    await settle(viewport, container);
+
+    const shifted = scrolled(viewport);
+    items = [...range(ADDED_COUNT, (i) => i - ADDED_COUNT), ...items];
+    rerender(root, <List items={items} shift />);
+    await shifted;
+    // The scroll starts before the scroll end of the shift, and goes further than any jump of the shift not to be taken for one
+    viewport.scrollTop -= 400;
+    await scrolled(viewport);
+
+    // Scrolling disables pointer events of the items
+    await expect
+      .poll(() => getComputedStyle(container).pointerEvents)
+      .toBe("none");
+  });
+
   it("prepending when total height is lower than viewport height", async () => {
     const initial = range(4);
     const root = render(<List items={initial} />);
