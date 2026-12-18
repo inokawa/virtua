@@ -4,7 +4,7 @@
 
 # Interface: VGridProps\<R, C\>
 
-Defined in: [src/solid/VGrid.tsx:122](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L122)
+Defined in: [src/solid/VGrid.tsx:122](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L122)
 
 Props of [VGrid](../functions/VGrid.md).
 
@@ -32,7 +32,7 @@ Props of [VGrid](../functions/VGrid.md).
 
 > `optional` **ref?**: [`VGridHandle`](VGridHandle.md)
 
-Defined in: [src/solid/VGrid.tsx:129](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L129)
+Defined in: [src/solid/VGrid.tsx:129](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L129)
 
 Get reference to [VGridHandle](VGridHandle.md).
 
@@ -42,7 +42,7 @@ Get reference to [VGridHandle](VGridHandle.md).
 
 > **children**: (`row`, `col`, `cell`) => `Element`
 
-Defined in: [src/solid/VGrid.tsx:136](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L136)
+Defined in: [src/solid/VGrid.tsx:136](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L136)
 
 A function to create cell elements rendered by this component.
 
@@ -76,7 +76,7 @@ the row index and the column index of the cell
 
 > **rows**: [`GridAxis`](../../core/type-aliases/GridAxis.md)\<`R`\>
 
-Defined in: [src/solid/VGrid.tsx:140](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L140)
+Defined in: [src/solid/VGrid.tsx:140](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L140)
 
 The rows of the grid. See [GridAxis](../../core/type-aliases/GridAxis.md) for the accepted values.
 
@@ -86,7 +86,7 @@ The rows of the grid. See [GridAxis](../../core/type-aliases/GridAxis.md) for th
 
 > **cols**: [`GridAxis`](../../core/type-aliases/GridAxis.md)\<`C`\>
 
-Defined in: [src/solid/VGrid.tsx:144](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L144)
+Defined in: [src/solid/VGrid.tsx:144](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L144)
 
 The columns of the grid. See [GridAxis](../../core/type-aliases/GridAxis.md) for the accepted values.
 
@@ -96,7 +96,7 @@ The columns of the grid. See [GridAxis](../../core/type-aliases/GridAxis.md) for
 
 > **rowHeight**: [`GridSize`](../../core/type-aliases/GridSize.md)\<`R`\>
 
-Defined in: [src/solid/VGrid.tsx:148](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L148)
+Defined in: [src/solid/VGrid.tsx:148](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L148)
 
 The heights of the rows. See [GridSize](../../core/type-aliases/GridSize.md) for the accepted values.
 
@@ -106,7 +106,7 @@ The heights of the rows. See [GridSize](../../core/type-aliases/GridSize.md) for
 
 > **colWidth**: [`GridSize`](../../core/type-aliases/GridSize.md)\<`C`\>
 
-Defined in: [src/solid/VGrid.tsx:152](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L152)
+Defined in: [src/solid/VGrid.tsx:152](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L152)
 
 The widths of the columns. See [GridSize](../../core/type-aliases/GridSize.md) for the accepted values.
 
@@ -116,7 +116,7 @@ The widths of the columns. See [GridSize](../../core/type-aliases/GridSize.md) f
 
 > `optional` **headerRows?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:159](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L159)
+Defined in: [src/solid/VGrid.tsx:159](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L159)
 
 The number of the leading rows pinned to the start, which are the column headers (`role="columnheader"`).
 
@@ -134,7 +134,7 @@ The number of the leading rows pinned to the start, which are the column headers
 
 > `optional` **sectionRows?**: readonly `number`[]
 
-Defined in: [src/solid/VGrid.tsx:165](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L165)
+Defined in: [src/solid/VGrid.tsx:165](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L165)
 
 Indexes of the rows which start sections. A section lasts until the next section row or the footer rows, and its first row sticks below the header rows while the section is scrolled through.
 
@@ -146,7 +146,7 @@ Indexes of the rows which start sections. A section lasts until the next section
 
 > `optional` **footerRows?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:172](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L172)
+Defined in: [src/solid/VGrid.tsx:172](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L172)
 
 The number of the trailing rows pinned to the end.
 
@@ -164,7 +164,7 @@ The number of the trailing rows pinned to the end.
 
 > `optional` **headerCols?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:179](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L179)
+Defined in: [src/solid/VGrid.tsx:179](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L179)
 
 The number of the leading columns pinned to the start, the last of which is the row header (`role="rowheader"`).
 
@@ -182,7 +182,7 @@ The number of the leading columns pinned to the start, the last of which is the 
 
 > `optional` **footerCols?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:186](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L186)
+Defined in: [src/solid/VGrid.tsx:186](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L186)
 
 The number of the trailing columns pinned to the end.
 
@@ -200,7 +200,7 @@ The number of the trailing columns pinned to the end.
 
 > `optional` **spans?**: readonly [`GridSpan`](../../core/interfaces/GridSpan.md)[]
 
-Defined in: [src/solid/VGrid.tsx:192](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L192)
+Defined in: [src/solid/VGrid.tsx:192](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L192)
 
 Cells merged over multiple rows and/or columns. See [GridSpan](../../core/interfaces/GridSpan.md) for the accepted values.
 
@@ -212,7 +212,7 @@ The cell at the origin is stretched over the merged area, and the other cells in
 
 > `optional` **keepMounted?**: readonly [`GridCell`](../../core/interfaces/GridCell.md)[]
 
-Defined in: [src/solid/VGrid.tsx:196](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L196)
+Defined in: [src/solid/VGrid.tsx:196](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L196)
 
 List of cells that should be always mounted, even when off screen.
 
@@ -222,7 +222,7 @@ List of cells that should be always mounted, even when off screen.
 
 > `optional` **bufferSize?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:201](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L201)
+Defined in: [src/solid/VGrid.tsx:201](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L201)
 
 Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank cells in fast scrolling.
 
@@ -238,7 +238,7 @@ Extra space in pixels to render before/after the viewport. The default value is 
 
 > `optional` **ssrRowCount?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:207](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L207)
+Defined in: [src/solid/VGrid.tsx:207](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L207)
 
 A prop for SSR. If set, the specified amount of rows will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
 
@@ -250,7 +250,7 @@ A prop for SSR. If set, the specified amount of rows will be mounted in the init
 
 > `optional` **ssrColCount?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:213](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L213)
+Defined in: [src/solid/VGrid.tsx:213](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L213)
 
 A prop for SSR. If set, the specified amount of columns will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
 
@@ -262,7 +262,7 @@ A prop for SSR. If set, the specified amount of columns will be mounted in the i
 
 > `optional` **gap?**: `number`
 
-Defined in: [src/solid/VGrid.tsx:218](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L218)
+Defined in: [src/solid/VGrid.tsx:218](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L218)
 
 The gap between the rows and the columns in pixels, which is not included in the sizes. Must not be changed after mount.
 
@@ -278,7 +278,7 @@ The gap between the rows and the columns in pixels, which is not included in the
 
 > `optional` **ariaSort?**: [`GridCell`](../../core/interfaces/GridCell.md) & `object`
 
-Defined in: [src/solid/VGrid.tsx:222](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L222)
+Defined in: [src/solid/VGrid.tsx:222](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L222)
 
 The header cell of the sorted column or row, and the sort order (`aria-sort`).
 
@@ -294,7 +294,7 @@ The header cell of the sorted column or row, and the sort order (`aria-sort`).
 
 > `optional` **onVerticalScroll?**: (`offset`) => `void`
 
-Defined in: [src/solid/VGrid.tsx:227](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L227)
+Defined in: [src/solid/VGrid.tsx:227](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L227)
 
 Callback invoked whenever the vertical scroll offset changes.
 
@@ -316,7 +316,7 @@ Current scrollTop.
 
 > `optional` **onHorizontalScroll?**: (`offset`) => `void`
 
-Defined in: [src/solid/VGrid.tsx:232](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L232)
+Defined in: [src/solid/VGrid.tsx:232](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L232)
 
 Callback invoked whenever the horizontal scroll offset changes.
 
@@ -338,7 +338,7 @@ Current scrollLeft. Always positive even in RTL.
 
 > `optional` **onScrollEnd?**: () => `void`
 
-Defined in: [src/solid/VGrid.tsx:236](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L236)
+Defined in: [src/solid/VGrid.tsx:236](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L236)
 
 Callback invoked when scrolling stops.
 
@@ -352,7 +352,7 @@ Callback invoked when scrolling stops.
 
 > `optional` **onResize?**: () => `void`
 
-Defined in: [src/solid/VGrid.tsx:240](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VGrid.tsx#L240)
+Defined in: [src/solid/VGrid.tsx:240](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VGrid.tsx#L240)
 
 Callback invoked when the size of the viewport or the items changes.
 
@@ -423,7 +423,7 @@ Defined in: node\_modules/@solidjs/web/types/jsx.d.ts:929
 
 > `optional` **style?**: `CSSProperties`
 
-Defined in: [src/solid/types.ts:7](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/types.ts#L7)
+Defined in: [src/solid/types.ts:7](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/types.ts#L7)
 
 #### Inherited from
 

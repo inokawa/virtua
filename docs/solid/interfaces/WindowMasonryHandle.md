@@ -4,7 +4,7 @@
 
 # Interface: WindowMasonryHandle
 
-Defined in: [src/solid/WindowMasonry.tsx:38](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/WindowMasonry.tsx#L38)
+Defined in: [src/solid/WindowMasonry.tsx:38](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/WindowMasonry.tsx#L38)
 
 Methods of [WindowMasonry](../functions/WindowMasonry.md).
 
@@ -14,7 +14,7 @@ Methods of [WindowMasonry](../functions/WindowMasonry.md).
 
 > **getItemOffset**(`index`): `number`
 
-Defined in: [src/solid/WindowMasonry.tsx:55](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/WindowMasonry.tsx#L55)
+Defined in: [src/solid/WindowMasonry.tsx:55](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/WindowMasonry.tsx#L55)
 
 Get item offset from start.
 
@@ -36,7 +36,7 @@ index of item
 
 > **getItemSize**(`index`): `number`
 
-Defined in: [src/solid/WindowMasonry.tsx:60](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/WindowMasonry.tsx#L60)
+Defined in: [src/solid/WindowMasonry.tsx:60](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/WindowMasonry.tsx#L60)
 
 Get item size.
 
@@ -58,7 +58,7 @@ index of item
 
 > **scrollToIndex**(`index`, `opts?`): `void`
 
-Defined in: [src/solid/WindowMasonry.tsx:66](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/WindowMasonry.tsx#L66)
+Defined in: [src/solid/WindowMasonry.tsx:66](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/WindowMasonry.tsx#L66)
 
 Scroll to the item specified by index.
 
@@ -86,7 +86,7 @@ options
 
 > `readonly` **cache**: [`CacheSnapshot`](../../core/type-aliases/CacheSnapshot.md)
 
-Defined in: [src/solid/WindowMasonry.tsx:42](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/WindowMasonry.tsx#L42)
+Defined in: [src/solid/WindowMasonry.tsx:42](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/WindowMasonry.tsx#L42)
 
 Get current [CacheSnapshot](../../core/type-aliases/CacheSnapshot.md).
 
@@ -96,7 +96,7 @@ Get current [CacheSnapshot](../../core/type-aliases/CacheSnapshot.md).
 
 > `readonly` **scrollOffset**: `number`
 
-Defined in: [src/solid/WindowMasonry.tsx:46](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/WindowMasonry.tsx#L46)
+Defined in: [src/solid/WindowMasonry.tsx:46](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/WindowMasonry.tsx#L46)
 
 Get current scrollTop.
 
@@ -106,6 +106,6 @@ Get current scrollTop.
 
 > `readonly` **viewportSize**: `number`
 
-Defined in: [src/solid/WindowMasonry.tsx:50](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/WindowMasonry.tsx#L50)
+Defined in: [src/solid/WindowMasonry.tsx:50](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/WindowMasonry.tsx#L50)
 
 Get current clientHeight of the document.

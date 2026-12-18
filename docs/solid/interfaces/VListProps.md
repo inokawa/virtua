@@ -4,7 +4,7 @@
 
 # Interface: VListProps\<T\>
 
-Defined in: [src/solid/VList.tsx:21](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VList.tsx#L21)
+Defined in: [src/solid/VList.tsx:21](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VList.tsx#L21)
 
 Props of [VList](../functions/VList.md).
 
@@ -29,7 +29,7 @@ Props of [VList](../functions/VList.md).
 
 > `optional` **shift?**: `boolean`
 
-Defined in: [src/solid/Virtualizer.tsx:143](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L143)
+Defined in: [src/solid/Virtualizer.tsx:143](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L143)
 
 Set true only when items are added to or removed from the start of the list, such as when older items are loaded in reverse infinite scrolling. In that case, the scroll position is maintained from the end of the list instead of the start.
 
@@ -45,7 +45,7 @@ Set true only when items are added to or removed from the start of the list, suc
 
 > **data**: readonly `T`[]
 
-Defined in: [src/solid/Virtualizer.tsx:103](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L103)
+Defined in: [src/solid/Virtualizer.tsx:103](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L103)
 
 The data items rendered by this component.
 
@@ -59,7 +59,7 @@ The data items rendered by this component.
 
 > `optional` **item?**: [`CustomItemComponent`](../type-aliases/CustomItemComponent.md) \| keyof IntrinsicElements
 
-Defined in: [src/solid/Virtualizer.tsx:122](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L122)
+Defined in: [src/solid/Virtualizer.tsx:122](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L122)
 
 Component or element type for item element. This component will get [CustomItemComponentProps](CustomItemComponentProps.md) as props.
 
@@ -79,7 +79,7 @@ Component or element type for item element. This component will get [CustomItemC
 
 > **children**: (`data`, `index`) => `Element`
 
-Defined in: [src/solid/Virtualizer.tsx:107](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L107)
+Defined in: [src/solid/Virtualizer.tsx:107](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L107)
 
 The elements renderer function.
 
@@ -107,7 +107,7 @@ The elements renderer function.
 
 > `optional` **onScroll?**: (`offset`) => `void`
 
-Defined in: [src/solid/Virtualizer.tsx:166](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L166)
+Defined in: [src/solid/Virtualizer.tsx:166](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L166)
 
 Callback invoked whenever scroll offset changes.
 
@@ -133,7 +133,7 @@ Current scrollTop, or scrollLeft if horizontal: true.
 
 > `optional` **onScrollEnd?**: () => `void`
 
-Defined in: [src/solid/Virtualizer.tsx:170](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L170)
+Defined in: [src/solid/Virtualizer.tsx:170](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L170)
 
 Callback invoked when scrolling stops.
 
@@ -151,7 +151,7 @@ Callback invoked when scrolling stops.
 
 > `optional` **onResize?**: () => `void`
 
-Defined in: [src/solid/Virtualizer.tsx:174](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L174)
+Defined in: [src/solid/Virtualizer.tsx:174](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L174)
 
 Callback invoked when the size of the viewport or the items changes.
 
@@ -169,7 +169,7 @@ Callback invoked when the size of the viewport or the items changes.
 
 > `optional` **ref?**: [`VirtualizerHandle`](VirtualizerHandle.md)
 
-Defined in: [src/solid/Virtualizer.tsx:99](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L99)
+Defined in: [src/solid/Virtualizer.tsx:99](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L99)
 
 Get reference to [VirtualizerHandle](VirtualizerHandle.md).
 
@@ -183,7 +183,7 @@ Get reference to [VirtualizerHandle](VirtualizerHandle.md).
 
 > `optional` **bufferSize?**: `number`
 
-Defined in: [src/solid/Virtualizer.tsx:112](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L112)
+Defined in: [src/solid/Virtualizer.tsx:112](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L112)
 
 Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
 
@@ -203,7 +203,7 @@ Extra space in pixels to render before/after the viewport. The default value is 
 
 > `optional` **itemSize?**: `number`
 
-Defined in: [src/solid/Virtualizer.tsx:133](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L133)
+Defined in: [src/solid/Virtualizer.tsx:133](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L133)
 
 Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
 
@@ -220,7 +220,7 @@ Item size hint for unmeasured items in pixels. It will help to reduce scroll jum
 
 > `optional` **horizontal?**: `boolean`
 
-Defined in: [src/solid/Virtualizer.tsx:147](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L147)
+Defined in: [src/solid/Virtualizer.tsx:147](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L147)
 
 If true, rendered as a horizontally scrollable list. Otherwise rendered as a vertically scrollable list.
 
@@ -234,7 +234,7 @@ If true, rendered as a horizontally scrollable list. Otherwise rendered as a ver
 
 > `optional` **keepMounted?**: readonly `number`[]
 
-Defined in: [src/solid/Virtualizer.tsx:151](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L151)
+Defined in: [src/solid/Virtualizer.tsx:151](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L151)
 
 List of indexes that should be always mounted, even when off screen.
 
@@ -248,7 +248,7 @@ List of indexes that should be always mounted, even when off screen.
 
 > `optional` **cache?**: [`CacheSnapshot`](../../core/type-aliases/CacheSnapshot.md)
 
-Defined in: [src/solid/Virtualizer.tsx:157](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L157)
+Defined in: [src/solid/Virtualizer.tsx:157](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L157)
 
 You can restore cache by passing a [CacheSnapshot](../../core/type-aliases/CacheSnapshot.md) on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from [VirtualizerHandle.cache](VListHandle.md#cache).
 
@@ -264,7 +264,7 @@ You can restore cache by passing a [CacheSnapshot](../../core/type-aliases/Cache
 
 > `optional` **ssrCount?**: `number`
 
-Defined in: [src/solid/Virtualizer.tsx:137](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/Virtualizer.tsx#L137)
+Defined in: [src/solid/Virtualizer.tsx:137](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/Virtualizer.tsx#L137)
 
 A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
 
@@ -3077,7 +3077,7 @@ Defined in: node\_modules/@solidjs/web/types/jsx.d.ts:838
 
 > `optional` **style?**: `CSSProperties`
 
-Defined in: [src/solid/types.ts:7](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/types.ts#L7)
+Defined in: [src/solid/types.ts:7](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/types.ts#L7)
 
 #### Inherited from
 

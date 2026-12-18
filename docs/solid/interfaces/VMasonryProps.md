@@ -4,7 +4,7 @@
 
 # Interface: VMasonryProps\<T\>
 
-Defined in: [src/solid/VMasonry.tsx:90](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L90)
+Defined in: [src/solid/VMasonry.tsx:90](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L90)
 
 Props of [VMasonry](../functions/VMasonry.md).
 
@@ -28,7 +28,7 @@ Props of [VMasonry](../functions/VMasonry.md).
 
 > `optional` **ref?**: [`VMasonryHandle`](VMasonryHandle.md)
 
-Defined in: [src/solid/VMasonry.tsx:94](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L94)
+Defined in: [src/solid/VMasonry.tsx:94](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L94)
 
 Get reference to [VMasonryHandle](VMasonryHandle.md).
 
@@ -38,7 +38,7 @@ Get reference to [VMasonryHandle](VMasonryHandle.md).
 
 > **data**: readonly `T`[]
 
-Defined in: [src/solid/VMasonry.tsx:98](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L98)
+Defined in: [src/solid/VMasonry.tsx:98](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L98)
 
 The data items rendered by this component.
 
@@ -48,7 +48,7 @@ The data items rendered by this component.
 
 > **children**: (`data`, `index`) => `Element`
 
-Defined in: [src/solid/VMasonry.tsx:102](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L102)
+Defined in: [src/solid/VMasonry.tsx:102](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L102)
 
 The elements renderer function.
 
@@ -72,7 +72,7 @@ The elements renderer function.
 
 > **lanes**: `number`
 
-Defined in: [src/solid/VMasonry.tsx:106](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L106)
+Defined in: [src/solid/VMasonry.tsx:106](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L106)
 
 The number of lanes (columns) which items are laid out into. Each item is placed into the shortest lane in order. It must be an integer and the minimum value is 1.
 
@@ -82,7 +82,7 @@ The number of lanes (columns) which items are laid out into. Each item is placed
 
 > `optional` **gap?**: `number`
 
-Defined in: [src/solid/VMasonry.tsx:111](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L111)
+Defined in: [src/solid/VMasonry.tsx:111](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L111)
 
 The gap between the items and the lanes in pixels, which is not included in the sizes.
 
@@ -98,7 +98,7 @@ The gap between the items and the lanes in pixels, which is not included in the 
 
 > `optional` **itemSize?**: `number`
 
-Defined in: [src/solid/VMasonry.tsx:118](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L118)
+Defined in: [src/solid/VMasonry.tsx:118](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L118)
 
 Item size hint for unmeasured items in pixels. It will help to reduce scroll jump when items are measured if used properly.
 
@@ -111,7 +111,7 @@ Item size hint for unmeasured items in pixels. It will help to reduce scroll jum
 
 > `optional` **bufferSize?**: `number`
 
-Defined in: [src/solid/VMasonry.tsx:123](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L123)
+Defined in: [src/solid/VMasonry.tsx:123](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L123)
 
 Extra space in pixels to render before/after the viewport. The default value is recommended for most cases. A smaller value gives better performance, and a larger value avoids showing blank items in fast scrolling.
 
@@ -127,7 +127,7 @@ Extra space in pixels to render before/after the viewport. The default value is 
 
 > `optional` **keepMounted?**: readonly `number`[]
 
-Defined in: [src/solid/VMasonry.tsx:127](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L127)
+Defined in: [src/solid/VMasonry.tsx:127](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L127)
 
 List of indexes that should be always mounted, even when off screen.
 
@@ -137,7 +137,7 @@ List of indexes that should be always mounted, even when off screen.
 
 > `optional` **cache?**: [`CacheSnapshot`](../../core/type-aliases/CacheSnapshot.md)
 
-Defined in: [src/solid/VMasonry.tsx:133](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L133)
+Defined in: [src/solid/VMasonry.tsx:133](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L133)
 
 You can restore cache by passing a [CacheSnapshot](../../core/type-aliases/CacheSnapshot.md) on mount. This is useful when you want to restore scroll position after navigation. The snapshot can be obtained from [VMasonryHandle.cache](VMasonryHandle.md#cache).
 
@@ -149,7 +149,7 @@ You can restore cache by passing a [CacheSnapshot](../../core/type-aliases/Cache
 
 > `optional` **ssrCount?**: `number`
 
-Defined in: [src/solid/VMasonry.tsx:139](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L139)
+Defined in: [src/solid/VMasonry.tsx:139](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L139)
 
 A prop for SSR. If set, the specified amount of items will be mounted in the initial rendering regardless of the container size until hydrated. The minimum value is 0.
 
@@ -161,7 +161,7 @@ A prop for SSR. If set, the specified amount of items will be mounted in the ini
 
 > `optional` **onScroll?**: (`offset`) => `void`
 
-Defined in: [src/solid/VMasonry.tsx:144](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L144)
+Defined in: [src/solid/VMasonry.tsx:144](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L144)
 
 Callback invoked whenever scroll offset changes.
 
@@ -183,7 +183,7 @@ Current scrollTop.
 
 > `optional` **onScrollEnd?**: () => `void`
 
-Defined in: [src/solid/VMasonry.tsx:148](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L148)
+Defined in: [src/solid/VMasonry.tsx:148](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L148)
 
 Callback invoked when scrolling stops.
 
@@ -197,7 +197,7 @@ Callback invoked when scrolling stops.
 
 > `optional` **onResize?**: () => `void`
 
-Defined in: [src/solid/VMasonry.tsx:152](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L152)
+Defined in: [src/solid/VMasonry.tsx:152](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L152)
 
 Callback invoked when the size of the viewport or the items changes.
 
@@ -3010,7 +3010,7 @@ Defined in: node\_modules/@solidjs/web/types/jsx.d.ts:838
 
 > `optional` **style?**: `CSSProperties`
 
-Defined in: [src/solid/types.ts:7](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/types.ts#L7)
+Defined in: [src/solid/types.ts:7](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/types.ts#L7)
 
 #### Inherited from
 

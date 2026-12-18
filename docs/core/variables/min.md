@@ -6,7 +6,7 @@
 
 > **min**: (...`values`) => `number`
 
-Defined in: [src/core/utils.ts:10](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/core/utils.ts#L10)
+Defined in: [src/core/utils.ts:10](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/core/utils.ts#L10)
 
 Returns the smaller of a set of supplied numeric expressions.
 

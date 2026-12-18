@@ -4,7 +4,7 @@
 
 # Interface: CustomContainerComponentProps
 
-Defined in: [src/react/types.ts:8](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/react/types.ts#L8)
+Defined in: [src/react/types.ts:8](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/react/types.ts#L8)
 
 ## Properties
 
@@ -12,7 +12,7 @@ Defined in: [src/react/types.ts:8](https://github.com/inokawa/virtua/blob/4504b7
 
 > **style**: `CSSProperties`
 
-Defined in: [src/react/types.ts:9](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/react/types.ts#L9)
+Defined in: [src/react/types.ts:9](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/react/types.ts#L9)
 
 ***
 
@@ -20,7 +20,7 @@ Defined in: [src/react/types.ts:9](https://github.com/inokawa/virtua/blob/4504b7
 
 > **children**: `ReactNode`
 
-Defined in: [src/react/types.ts:10](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/react/types.ts#L10)
+Defined in: [src/react/types.ts:10](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/react/types.ts#L10)
 
 ***
 
@@ -28,6 +28,6 @@ Defined in: [src/react/types.ts:10](https://github.com/inokawa/virtua/blob/4504b
 
 > `optional` **ref?**: `LegacyRef`\<`any`\>
 
-Defined in: [src/react/types.ts:14](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/react/types.ts#L14)
+Defined in: [src/react/types.ts:14](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/react/types.ts#L14)
 
 only available after React 19

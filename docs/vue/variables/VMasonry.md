@@ -6,7 +6,7 @@
 
 > `const` **VMasonry**: new \<`T`\>(`props`) => `VMasonryInstance`\<`T`\>
 
-Defined in: [src/vue/VMasonry.tsx:149](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/vue/VMasonry.tsx#L149)
+Defined in: [src/vue/VMasonry.tsx:149](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/vue/VMasonry.tsx#L149)
 
 Virtualized masonry component. See [VMasonryProps](../interfaces/VMasonryProps.md) and [VMasonryHandle](../interfaces/VMasonryHandle.md).
 

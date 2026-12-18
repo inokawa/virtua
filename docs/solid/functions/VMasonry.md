@@ -6,7 +6,7 @@
 
 > **VMasonry**\<`T`\>(`props`): `Element`
 
-Defined in: [src/solid/VMasonry.tsx:158](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/solid/VMasonry.tsx#L158)
+Defined in: [src/solid/VMasonry.tsx:158](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/solid/VMasonry.tsx#L158)
 
 Virtualized masonry component. See [VMasonryProps](../interfaces/VMasonryProps.md) and [VMasonryHandle](../interfaces/VMasonryHandle.md).
 

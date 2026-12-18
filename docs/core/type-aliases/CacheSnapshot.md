@@ -6,7 +6,7 @@
 
 > **CacheSnapshot** = \[`sizes`: `number`[], `defaultSize?`: `number`\]
 
-Defined in: [src/core/types.ts:11](https://github.com/inokawa/virtua/blob/4504b7c23d500b443f9928025de6f1c2efdb737f/src/core/types.ts#L11)
+Defined in: [src/core/types.ts:11](https://github.com/inokawa/virtua/blob/9c4598dc2a16de86cb37cab4dbd52ba3fec39a7a/src/core/types.ts#L11)
 
 Serializable cache snapshot.
 
