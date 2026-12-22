@@ -107,7 +107,8 @@ export interface VGridProps<R = number, C = number> extends Omit<
   /**
    * The header cell of the sorted column or row, and the sort order (`aria-sort`).
    */
-  ariaSort?: GridCell & { order: "ascending" | "descending" | "other" } | undefined;
+  ariaSort?:
+    (GridCell & { order: "ascending" | "descending" | "other" }) | undefined;
   /**
    * Callback invoked whenever the vertical scroll offset changes.
    * @param offset Current scrollTop.
