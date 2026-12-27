@@ -87,14 +87,23 @@
     // https://svelte.dev/docs/svelte/await-expressions#Breaking-changes
     // https://github.com/inokawa/virtua/pull/847
     // https://github.com/inokawa/virtua/pull/1018
-    const len = stateVersion && min(data.length, layout.$getLength());
+    const storeLen = layout.$getLength();
+    // With shift, items are added to or removed from the start, so while the store still has the previous length
+    // the range is in the previous indexes and has to be moved by the difference
+    const moved =
+      shift && stateVersion && storeLen !== data.length
+        ? data.length - storeLen
+        : 0;
+    const len = moved
+      ? data.length
+      : stateVersion && min(data.length, storeLen);
 
     const [start, end] = range;
     const arr: number[] = [];
     if (keepMounted) {
       const mounted = new Set(keepMounted);
       for (let i = start; i <= end; i++) {
-        mounted.add(i);
+        mounted.add(i + moved);
       }
       for (const index of sort([...mounted])) {
         if (index >= 0 && index < len) {
@@ -103,8 +112,8 @@
       }
     } else {
       for (let i = start; i <= end; i++) {
-        if (i < len) {
-          arr.push(i);
+        if (i + moved >= 0 && i + moved < len) {
+          arr.push(i + moved);
         }
       }
     }

@@ -5,6 +5,16 @@ import { setupResizeJsDom } from "../../spec/jsdom/dom.js";
 import { render } from "../../spec/jsdom/svelte.js";
 import { range } from "../../spec/utils.js";
 
+// jsdom doesn't implement scrolling, which shift uses to keep the scroll position
+Object.assign(Element.prototype, {
+  scrollBy(this: Element, options?: ScrollToOptions) {
+    this.scrollTop += options?.top ?? 0;
+  },
+  scrollTo(this: Element, options?: ScrollToOptions) {
+    this.scrollTop = options?.top ?? 0;
+  },
+});
+
 setupResizeJsDom({
   itemSize: { width: 100, height: 50 },
 });
@@ -86,5 +96,32 @@ describe("horizontal", () => {
       },
     });
     expect(container.innerHTML).toMatchSnapshot();
+  });
+});
+
+describe("shift", () => {
+  it("should keep mounted rows when items are prepended", async () => {
+    const data = range(100);
+    const { container, rerender } = await render(WindowVirtualizer, {
+      props: {
+        data,
+        shift: true,
+        getKey: (d: number) => d,
+        children: itemSnippet,
+      },
+    });
+    const rows = () => [...container.firstElementChild!.children];
+    const mounted = new Map(rows().map((row) => [row.textContent, row]));
+    // Prepend 20 items, which moves the items on screen to indexes 20 to 39
+    await rerender({
+      data: range(20)
+        .map((i) => i - 20)
+        .concat(data),
+    });
+    const kept = rows().filter((row) => mounted.has(row.textContent));
+    expect(kept.length).toBeGreaterThan(0);
+    for (const row of kept) {
+      expect(row).toBe(mounted.get(row.textContent));
+    }
   });
 });
