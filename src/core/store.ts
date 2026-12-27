@@ -329,10 +329,11 @@ export const createVirtualStore = (
 
           // Skip unless the viewport may reach the items by the next scroll event, moving as far as this one.
           // Scroll offset may exceed min or max especially in Safari's elastic scrolling.
-          const relativeOffset = getRelativeScrollOffset();
+          // Deferred jumps can move visible items above the list start.
+          const visibleOffset = getVisibleOffset();
           if (
-            relativeOffset >= -viewportSize - distance &&
-            relativeOffset <= getTotalSize() + distance
+            visibleOffset >= -viewportSize - distance &&
+            visibleOffset <= getTotalSize() + distance
           ) {
             mutated += UPDATE_VIRTUAL_STATE;
 
